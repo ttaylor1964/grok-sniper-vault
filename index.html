@@ -2,99 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#020208">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>GROK SNIPER VAULT</title>
+<link rel="manifest" href="/manifest.json">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
-  body {
+  html, body {
     background: #020208;
     color: #00ff9d;
     font-family: 'Rajdhani', sans-serif;
-    overflow: hidden;
-    height: 100vh;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
   #canvas-container {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    z-index: 1;
+    z-index: 0;
+    pointer-events: none;
   }
   .overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 2;
-    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 12px;
   }
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 14px 24px;
-    background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent);
-    pointer-events: auto;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .logo {
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: 1.8rem;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px #00ff9d;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d;
+    line-height: 1.1;
   }
-  .logo span { color: #ff00aa; text-shadow: 0 0 15px #ff00aa; }
-  .status { font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px; }
-  .panels {
-    position: absolute;
-    top: 80px; left: 0; right: 0; bottom: 60px;
+  .logo span { color: #ff00aa; text-shadow: 0 0 20px #ff00aa, 0 0 40px #ff00aa; }
+  .status {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+    text-align: right;
+    max-width: 140px;
+  }
+  .grid {
     display: grid;
-    grid-template-columns: 280px 1fr 280px;
-    gap: 16px;
-    padding: 0 20px;
-    pointer-events: none;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: 280px 1fr 280px; }
   }
   .panel {
-    background: rgba(2,2,8,0.65);
-    border: 1px solid rgba(0,255,157,0.25);
+    background: rgba(2,2,8,0.75);
+    border: 1px solid rgba(0,255,157,0.3);
     border-radius: 12px;
-    padding: 14px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 30px rgba(0,255,157,0.1);
-    pointer-events: auto;
+    padding: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0,255,157,0.15), inset 0 0 30px rgba(0,255,157,0.03);
   }
   .panel h3 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
     color: #ff00aa;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px #ff00aa;
   }
   .equity-big {
     font-family: 'Orbitron', sans-serif;
-    font-size: 2.4rem;
+    font-size: clamp(2rem, 8vw, 2.8rem);
     font-weight: 900;
-    text-shadow: 0 0 25px #00ff9d;
+    text-shadow: 0 0 30px #00ff9d, 0 0 60px #00ff9d;
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 20px #00ff9d; }
+    to { text-shadow: 0 0 40px #00ff9d, 0 0 80px #00ff9d; }
   }
   .up { color: #00ff9d; }
   .progress {
-    height: 8px;
+    height: 10px;
     background: #111;
-    border-radius: 4px;
+    border-radius: 5px;
     margin: 8px 0;
     overflow: hidden;
+    border: 1px solid rgba(0,255,157,0.3);
   }
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #00ff9d, #ff00aa);
-    box-shadow: 0 0 10px #00ff9d;
+    background: linear-gradient(90deg, #00ff9d, #00aaff, #ff00aa);
+    box-shadow: 0 0 15px #00ff9d;
   }
   .row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(0,255,157,0.15);
-    font-size: 0.95rem;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,255,157,0.12);
+    font-size: 0.9rem;
   }
   .meme-cards {
     display: grid;
@@ -102,29 +121,28 @@
     gap: 8px;
   }
   .meme-card {
-    border: 1px solid rgba(255,0,170,0.4);
+    border: 1px solid rgba(255,0,170,0.5);
     border-radius: 8px;
     padding: 8px;
-    background: rgba(255,0,170,0.06);
+    background: rgba(255,0,170,0.08);
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    box-shadow: 0 0 12px rgba(255,0,170,0.2);
   }
   .meme-card strong {
     display: block;
     font-family: 'Orbitron', sans-serif;
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: #00ff9d;
+    text-shadow: 0 0 8px #00ff9d;
     margin: 2px 0;
   }
   .footer {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
     text-align: center;
-    padding: 10px;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    opacity: 0.6;
-    background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
+    padding: 16px 8px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    opacity: 0.5;
   }
 </style>
 </head>
@@ -132,58 +150,54 @@
 <div id="canvas-container"></div>
 <div class="overlay">
   <div class="header">
-    <div class="logo">GROK <span>SNIPER</span> VAULT</div>
-    <div class="status">HYPERION-7 • 7MS • PAPER ONLY • HIGHER CONVICTION</div>
+    <div class="logo">GROK<br><span>SNIPER</span></div>
+    <div class="status">HYPERION-7<br>7MS • PAPER<br>ONLY • HIGHER<br>CONVICTION</div>
   </div>
 
-  <div class="panels">
-    <div>
-      <div class="panel">
-        <h3>PORTFOLIO EQUITY</h3>
-        <div class="equity-big">$500,000</div>
-        <div class="up">+0.00% (24H)</div>
-      </div>
-      <div class="panel" style="margin-top:12px;">
-        <h3>MISSION PROGRESS</h3>
-        <div>$500,000 → $750,000</div>
-        <div class="progress"><div class="progress-fill"></div></div>
-        <div style="font-size:0.8rem; opacity:0.7;">0% • $250,000 to moon</div>
-      </div>
-      <div class="panel" style="margin-top:12px;">
-        <h3>RISK</h3>
-        <div class="row"><span>Risk Score</span><span>12 / 100</span></div>
-        <div class="row"><span>Leverage</span><span>0x</span></div>
-        <div class="row"><span>Drawdown</span><span>0%</span></div>
-      </div>
+  <div class="grid">
+    <div class="panel">
+      <h3>PORTFOLIO EQUITY</h3>
+      <div class="equity-big">$500,000</div>
+      <div class="up">+0.00% (24H)</div>
     </div>
 
-    <div style="display:flex; align-items:center; justify-content:center; pointer-events:none;">
-      <!-- Center is the Three.js hologram -->
+    <div class="panel">
+      <h3>MISSION PROGRESS</h3>
+      <div>$500,000 → $750,000</div>
+      <div class="progress"><div class="progress-fill"></div></div>
+      <div style="font-size:0.8rem; opacity:0.7;">0% • $250,000 to moon</div>
     </div>
 
-    <div>
-      <div class="panel">
-        <h3>TOP MOVERS</h3>
-        <div class="row"><span>HYPE</span><span class="up">+24.87%</span></div>
-        <div class="row"><span>PUMP</span><span class="up">+31.09%</span></div>
-        <div class="row"><span>MEME</span><span class="up">+18.21%</span></div>
-        <div class="row"><span>ZEC</span><span class="up">+17.33%</span></div>
-      </div>
-      <div class="panel" style="margin-top:12px;">
-        <h3>AGENT NETWORK</h3>
-        <div class="row"><span>SCOUT</span><span class="up">RUNNING</span></div>
-        <div class="row"><span>GUARD</span><span class="up">RUNNING</span></div>
-        <div class="row"><span>TARGET</span><span class="up">RUNNING</span></div>
-        <div class="row"><span>DEPTH</span><span class="up">RUNNING</span></div>
-      </div>
-      <div class="panel" style="margin-top:12px;">
-        <h3>ARMED SETUPS</h3>
-        <div class="meme-cards">
-          <div class="meme-card"><strong>PUMP</strong>TP +16.8%<br>SL -5.9%</div>
-          <div class="meme-card"><strong>BTC</strong>TP +8.7%<br>SL -3.7%</div>
-          <div class="meme-card"><strong>HYPE</strong>TP +10.5%<br>SL -5.2%</div>
-          <div class="meme-card"><strong>ZEC</strong>TP +13.5%<br>SL -5.5%</div>
-        </div>
+    <div class="panel">
+      <h3>RISK</h3>
+      <div class="row"><span>Risk Score</span><span>12 / 100</span></div>
+      <div class="row"><span>Leverage</span><span>0x</span></div>
+      <div class="row"><span>Drawdown</span><span>0%</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>TOP MOVERS</h3>
+      <div class="row"><span>HYPE</span><span class="up">+24.87%</span></div>
+      <div class="row"><span>PUMP</span><span class="up">+31.09%</span></div>
+      <div class="row"><span>MEME</span><span class="up">+18.21%</span></div>
+      <div class="row"><span>ZEC</span><span class="up">+17.33%</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>AGENT NETWORK</h3>
+      <div class="row"><span>SCOUT</span><span class="up">RUNNING</span></div>
+      <div class="row"><span>GUARD</span><span class="up">RUNNING</span></div>
+      <div class="row"><span>TARGET</span><span class="up">RUNNING</span></div>
+      <div class="row"><span>DEPTH</span><span class="up">RUNNING</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>ARMED SETUPS</h3>
+      <div class="meme-cards">
+        <div class="meme-card"><strong>PUMP</strong>TP +16.8%<br>SL -5.9%</div>
+        <div class="meme-card"><strong>BTC</strong>TP +8.7%<br>SL -3.7%</div>
+        <div class="meme-card"><strong>HYPE</strong>TP +10.5%<br>SL -5.2%</div>
+        <div class="meme-card"><strong>ZEC</strong>TP +13.5%<br>SL -5.5%</div>
       </div>
     </div>
   </div>
@@ -200,90 +214,68 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-// Lights
-const ambient = new THREE.AmbientLight(0x00ff9d, 0.3);
+const ambient = new THREE.AmbientLight(0x00ff9d, 0.4);
 scene.add(ambient);
-const point1 = new THREE.PointLight(0x00ff9d, 2, 50);
-point1.position.set(5, 5, 5);
+const point1 = new THREE.PointLight(0x00ff9d, 3, 60);
+point1.position.set(4, 4, 6);
 scene.add(point1);
-const point2 = new THREE.PointLight(0xff00aa, 1.5, 40);
-point2.position.set(-5, -3, 3);
+const point2 = new THREE.PointLight(0xff00aa, 2, 50);
+point2.position.set(-4, -2, 4);
 scene.add(point2);
 
-// Diamond hologram
-const diamondGeo = new THREE.OctahedronGeometry(1.8, 0);
+const diamondGeo = new THREE.OctahedronGeometry(2.2, 0);
 const diamondMat = new THREE.MeshPhongMaterial({
   color: 0x00ff9d,
   emissive: 0x00ff9d,
-  emissiveIntensity: 0.6,
+  emissiveIntensity: 0.8,
   transparent: true,
-  opacity: 0.7,
-  wireframe: false,
-  shininess: 100
+  opacity: 0.65,
+  shininess: 120
 });
 const diamond = new THREE.Mesh(diamondGeo, diamondMat);
 scene.add(diamond);
 
-// Wireframe overlay
-const wireMat = new THREE.MeshBasicMaterial({
-  color: 0x00ff9d,
-  wireframe: true,
-  transparent: true,
-  opacity: 0.4
-});
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, wireframe: true, transparent: true, opacity: 0.5 });
 const wireDiamond = new THREE.Mesh(diamondGeo, wireMat);
 scene.add(wireDiamond);
 
-// Orbiting rings
 function createRing(radius, color, speed) {
-  const geo = new THREE.TorusGeometry(radius, 0.02, 16, 100);
-  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6 });
+  const geo = new THREE.TorusGeometry(radius, 0.03, 16, 100);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7 });
   const ring = new THREE.Mesh(geo, mat);
   ring.userData.speed = speed;
   scene.add(ring);
   return ring;
 }
-const ring1 = createRing(2.8, 0xff00aa, 0.008);
-const ring2 = createRing(3.4, 0x00ff9d, -0.005);
-const ring3 = createRing(4.0, 0xaa00ff, 0.003);
+const ring1 = createRing(3.2, 0xff00aa, 0.01);
+const ring2 = createRing(3.9, 0x00ff9d, -0.006);
+const ring3 = createRing(4.6, 0xaa00ff, 0.004);
 
-// Particles
-const particleCount = 200;
+const particleCount = 300;
 const positions = new Float32Array(particleCount * 3);
-for (let i = 0; i < particleCount * 3; i++) {
-  positions[i] = (Math.random() - 0.5) * 20;
-}
+for (let i = 0; i < particleCount * 3; i++) positions[i] = (Math.random() - 0.5) * 24;
 const particleGeo = new THREE.BufferGeometry();
 particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-const particleMat = new THREE.PointsMaterial({
-  color: 0x00ff9d,
-  size: 0.04,
-  transparent: true,
-  opacity: 0.6
-});
+const particleMat = new THREE.PointsMaterial({ color: 0x00ff9d, size: 0.05, transparent: true, opacity: 0.7 });
 const particles = new THREE.Points(particleGeo, particleMat);
 scene.add(particles);
 
-camera.position.z = 8;
+camera.position.z = 9;
 
 function animate() {
   requestAnimationFrame(animate);
-
-  diamond.rotation.y += 0.005;
-  diamond.rotation.x += 0.002;
+  diamond.rotation.y += 0.006;
+  diamond.rotation.x += 0.003;
   wireDiamond.rotation.copy(diamond.rotation);
-
   ring1.rotation.x += ring1.userData.speed;
-  ring1.rotation.y += ring1.userData.speed * 0.5;
+  ring1.rotation.y += ring1.userData.speed * 0.4;
   ring2.rotation.x += ring2.userData.speed;
   ring2.rotation.z += ring2.userData.speed * 0.3;
   ring3.rotation.y += ring3.userData.speed;
-
-  particles.rotation.y += 0.001;
-
+  particles.rotation.y += 0.0015;
   renderer.render(scene, camera);
 }
 animate();
