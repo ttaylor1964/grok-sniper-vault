@@ -1,0 +1,30 @@
+{
+  "equity": 500000,
+  "pnl_24h": 0,
+  "pnl_pct": 0,
+  "progress_pct": 0,
+  "goal": 750000,
+  "risk_score": 12,
+  "leverage": 0,
+  "drawdown": 0,
+  "agents": {
+    "scout": "RUNNING",
+    "guard": "RUNNING",
+    "target": "RUNNING",
+    "depth": "RUNNING"
+  },
+  "top_movers": [
+    {"pair": "HYPE", "change": 24.87},
+    {"pair": "PUMP", "change": 31.09},
+    {"pair": "MEME", "change": 18.21},
+    {"pair": "ZEC", "change": 17.33}
+  ],
+  "armed_setups": [
+    {"pair": "PUMP", "tp": 16.8, "sl": -5.9},
+    {"pair": "BTC", "tp": 8.7, "sl": -3.7},
+    {"pair": "HYPE", "tp": 10.5, "sl": -5.2},
+    {"pair": "ZEC", "tp": 13.5, "sl": -5.5}
+  ],
+  "last_updated": "2026-12-24T12:56:00Z",
+  "status": "FLAT • AWAITING HIGH-CONVICTION TRIGGERS"
+}
