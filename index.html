@@ -53,8 +53,19 @@
     opacity: 0.7;
     letter-spacing: 0.5px;
     text-align: right;
-    max-width: 140px;
+    max-width: 160px;
   }
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #00ff9d;
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: pulse 1.2s infinite;
+    box-shadow: 0 0 8px #00ff9d;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
   .grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -94,6 +105,7 @@
     to { text-shadow: 0 0 40px #00ff9d, 0 0 80px #00ff9d; }
   }
   .up { color: #00ff9d; }
+  .down { color: #ff5555; }
   .progress {
     height: 10px;
     background: #111;
@@ -107,6 +119,7 @@
     width: 0%;
     background: linear-gradient(90deg, #00ff9d, #00aaff, #ff00aa);
     box-shadow: 0 0 15px #00ff9d;
+    transition: width 0.6s ease;
   }
   .row {
     display: flex;
@@ -144,6 +157,7 @@
     letter-spacing: 1px;
     opacity: 0.5;
   }
+  #last-updated { font-size: 0.65rem; opacity: 0.6; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -151,59 +165,49 @@
 <div class="overlay">
   <div class="header">
     <div class="logo">GROK<br><span>SNIPER</span></div>
-    <div class="status">HYPERION-7<br>7MS • PAPER<br>ONLY • HIGHER<br>CONVICTION</div>
+    <div class="status"><span class="live-dot"></span>LIVE<br>HYPERION-7<br>PAPER ONLY</div>
   </div>
 
   <div class="grid">
     <div class="panel">
       <h3>PORTFOLIO EQUITY</h3>
-      <div class="equity-big">$500,000</div>
-      <div class="up">+0.00% (24H)</div>
+      <div class="equity-big" id="equity">$500,000</div>
+      <div class="up" id="pnl">+0.00% (24H)</div>
     </div>
 
     <div class="panel">
       <h3>MISSION PROGRESS</h3>
-      <div>$500,000 → $750,000</div>
-      <div class="progress"><div class="progress-fill"></div></div>
-      <div style="font-size:0.8rem; opacity:0.7;">0% • $250,000 to moon</div>
+      <div id="mission-text">$500,000 → $750,000</div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div style="font-size:0.8rem; opacity:0.7;" id="progress-label">0% • $250,000 to moon</div>
     </div>
 
     <div class="panel">
       <h3>RISK</h3>
-      <div class="row"><span>Risk Score</span><span>12 / 100</span></div>
-      <div class="row"><span>Leverage</span><span>0x</span></div>
-      <div class="row"><span>Drawdown</span><span>0%</span></div>
+      <div class="row"><span>Risk Score</span><span id="risk-score">12 / 100</span></div>
+      <div class="row"><span>Leverage</span><span id="leverage">0x</span></div>
+      <div class="row"><span>Drawdown</span><span id="drawdown">0%</span></div>
     </div>
 
     <div class="panel">
       <h3>TOP MOVERS</h3>
-      <div class="row"><span>HYPE</span><span class="up">+24.87%</span></div>
-      <div class="row"><span>PUMP</span><span class="up">+31.09%</span></div>
-      <div class="row"><span>MEME</span><span class="up">+18.21%</span></div>
-      <div class="row"><span>ZEC</span><span class="up">+17.33%</span></div>
+      <div id="movers"></div>
     </div>
 
     <div class="panel">
       <h3>AGENT NETWORK</h3>
-      <div class="row"><span>SCOUT</span><span class="up">RUNNING</span></div>
-      <div class="row"><span>GUARD</span><span class="up">RUNNING</span></div>
-      <div class="row"><span>TARGET</span><span class="up">RUNNING</span></div>
-      <div class="row"><span>DEPTH</span><span class="up">RUNNING</span></div>
+      <div id="agents"></div>
     </div>
 
     <div class="panel">
       <h3>ARMED SETUPS</h3>
-      <div class="meme-cards">
-        <div class="meme-card"><strong>PUMP</strong>TP +16.8%<br>SL -5.9%</div>
-        <div class="meme-card"><strong>BTC</strong>TP +8.7%<br>SL -3.7%</div>
-        <div class="meme-card"><strong>HYPE</strong>TP +10.5%<br>SL -5.2%</div>
-        <div class="meme-card"><strong>ZEC</strong>TP +13.5%<br>SL -5.5%</div>
-      </div>
+      <div class="meme-cards" id="setups"></div>
     </div>
   </div>
 
   <div class="footer">
-    // ALL SYSTEMS OPERATIONAL • PAPER ONLY • HIGHER CONVICTION MODE
+    <div id="status-msg">// ALL SYSTEMS OPERATIONAL</div>
+    <div id="last-updated">Last updated: --</div>
   </div>
 </div>
 
@@ -237,7 +241,6 @@ const diamondMat = new THREE.MeshPhongMaterial({
 });
 const diamond = new THREE.Mesh(diamondGeo, diamondMat);
 scene.add(diamond);
-
 const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, wireframe: true, transparent: true, opacity: 0.5 });
 const wireDiamond = new THREE.Mesh(diamondGeo, wireMat);
 scene.add(wireDiamond);
@@ -285,6 +288,58 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
+
+async function fetchStatus() {
+  try {
+    const res = await fetch('/status.json?t=' + Date.now());
+    if (!res.ok) return;
+    const data = await res.json();
+    updateUI(data);
+  } catch (e) {
+    console.warn('Status fetch failed', e);
+  }
+}
+
+function updateUI(d) {
+  document.getElementById('equity').textContent = '$' + d.equity.toLocaleString();
+  const pnlEl = document.getElementById('pnl');
+  const sign = d.pnl_pct >= 0 ? '+' : '';
+  pnlEl.textContent = sign + d.pnl_pct.toFixed(2) + '% (24H)';
+  pnlEl.className = d.pnl_pct >= 0 ? 'up' : 'down';
+
+  document.getElementById('mission-text').textContent = '$' + d.equity.toLocaleString() + ' → $' + d.goal.toLocaleString();
+  document.getElementById('progress-fill').style.width = d.progress_pct + '%';
+  const remaining = d.goal - d.equity;
+  document.getElementById('progress-label').textContent = d.progress_pct.toFixed(1) + '% • $' + remaining.toLocaleString() + ' to moon';
+
+  document.getElementById('risk-score').textContent = d.risk_score + ' / 100';
+  document.getElementById('leverage').textContent = d.leverage + 'x';
+  document.getElementById('drawdown').textContent = d.drawdown + '%';
+
+  const movers = document.getElementById('movers');
+  movers.innerHTML = d.top_movers.map(m => 
+    `<div class="row"><span>${m.pair}</span><span class="up">+${m.change.toFixed(2)}%</span></div>`
+  ).join('');
+
+  const agents = document.getElementById('agents');
+  agents.innerHTML = Object.entries(d.agents).map(([k,v]) => 
+    `<div class="row"><span>${k.toUpperCase()}</span><span class="up">${v}</span></div>`
+  ).join('');
+
+  const setups = document.getElementById('setups');
+  setups.innerHTML = d.armed_setups.map(s => 
+    `<div class="meme-card"><strong>${s.pair}</strong>TP +${s.tp}%<br>SL ${s.sl}%</div>`
+  ).join('');
+
+  document.getElementById('status-msg').textContent = '// ' + (d.status || 'ALL SYSTEMS OPERATIONAL');
+  if (d.last_updated) {
+    const dt = new Date(d.last_updated);
+    document.getElementById('last-updated').textContent = 'Last updated: ' + dt.toLocaleTimeString();
+  }
+}
+
+fetchStatus();
+setInterval(fetchStatus, 60000);
 </script>
 </body>
 </html>
