@@ -1,63 +1,202 @@
 {
-  "equity": 486985,
-  "pnl_pct": -2.60,
-  "progress_pct": -5.2,
+  "equity": 486544.05,
+  "pnl_24h": -1953.31,
+  "pnl_pct": -2.69,
+  "progress_pct": -5.38,
   "goal": 750000,
-  "risk_score": 42,
+  "starting_equity": 500000,
+  "target_date": "2027-12-31",
+  "open_pnl": -12802.22,
+  "realized_pnl": -653.73,
+  "risk_score": 10,
   "leverage": 1.47,
-  "drawdown": 2.60,
-  "agents": {
-    "chiefofstaff": "COORDINATING",
-    "marketscout": "SCANNING",
-    "strategyresearcher": "RESEARCHING",
-    "validator": "READY",
-    "portfoliomanager": "SIZING",
-    "riskofficer": "VETO_ACTIVE",
-    "executiontrader": "STANDBY"
-  },
+  "drawdown": 2.69,
+  "paper_only": true,
+  "position": "2 LONG (PUMP, ZEC)",
   "open_positions": [
     {
       "id": "POS-001",
       "pair": "PUMP",
-      "side": "LONG",
+      "side": "long",
+      "conviction": "high (5%)",
       "entry": 0.003185,
       "mark": 0.00307,
-      "pnl_r": -0.47,
-      "pnl_usd": -11735,
+      "dec25_utc_close": 0.003174,
       "stop": 0.00294,
-      "risk_usd": 25000,
-      "conviction": "HIGH"
+      "target": 0.003675,
+      "qty": 102040816,
+      "notional": 313265.31,
+      "leverage": 0.64,
+      "unrealized_pnl": -11734.69,
+      "unrealized_r": -0.47,
+      "status": "open"
     },
     {
       "id": "POS-002",
       "pair": "ZEC",
-      "side": "LONG",
+      "side": "long",
+      "conviction": "high (5%)",
       "entry": 808.35,
-      "mark": 806.65,
-      "pnl_r": -0.03,
-      "pnl_usd": -844,
+      "mark": 806.2,
+      "dec25_utc_close": 810.9,
       "stop": 758,
-      "risk_usd": 25000,
-      "conviction": "HIGH"
+      "target": 910,
+      "qty": 496.5243,
+      "notional": 400297.89,
+      "leverage": 0.82,
+      "unrealized_pnl": -1067.53,
+      "unrealized_r": -0.04,
+      "status": "open"
     }
   ],
+  "closed_trades": [],
+  "agents": {
+    "chief": "COORDINATING 7-AGENT DESK",
+    "chiefofstaff": "COORDINATING 7-AGENT DESK",
+    "chief_of_staff": "COORDINATING 7-AGENT DESK",
+    "marketscout": "SCANNED 43, NO NEW TRIGGER",
+    "market_scout": "SCANNED 43, NO NEW TRIGGER",
+    "strategyresearcher": "4 ARMED, NONE TRIGGERED",
+    "strategy_researcher": "4 ARMED, NONE TRIGGERED",
+    "validator": "GATES ON FILE, NO NEW PROPOSAL",
+    "portfoliomanager": "2 LONGS LIVE, 5% EACH",
+    "portfolio_manager": "2 LONGS LIVE, 5% EACH",
+    "riskofficer": "STOPS INTACT, 1.47x, DD 2.69%",
+    "risk_officer": "STOPS INTACT, 1.47x, DD 2.69%",
+    "executiontrader": "2 LIVE LONGS, NO NEW FILL",
+    "execution_trader": "2 LIVE LONGS, NO NEW FILL"
+  },
   "top_movers": [
-    {"pair": "STRK", "change": 16.4},
-    {"pair": "GALA", "change": 15.7},
-    {"pair": "PUMP", "change": 12.0},
-    {"pair": "ZEC", "change": 7.1}
+    {
+      "pair": "USELESS",
+      "change": 8.09,
+      "last": 0.12634,
+      "window": "24h"
+    },
+    {
+      "pair": "TAO",
+      "change": 2.7,
+      "last": 175.92,
+      "window": "24h"
+    },
+    {
+      "pair": "NOT",
+      "change": 1.74,
+      "last": 0.0002925,
+      "window": "24h"
+    },
+    {
+      "pair": "HYPE",
+      "change": -0.78,
+      "last": 69.113,
+      "window": "24h"
+    }
   ],
+  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-26 06:49 CT. Ranked by 24h change. Only USELESS, TAO and NOT are up; HYPE is the next highest and is slightly down.",
   "armed_setups": [
-    {"pair": "BTC", "side": "LONG", "trigger": "daily close > 50000"},
-    {"pair": "HYPE", "side": "LONG", "trigger": "daily close > 72.20"},
-    {"pair": "STRK", "side": "SHORT", "trigger": "tag 0.0710-0.0728 then 4H close < 0.0680"},
-    {"pair": "WLD", "side": "LONG", "trigger": "daily close > 0.2733"}
+    {
+      "id": "POS-001",
+      "pair": "PUMP",
+      "side": "long",
+      "tp": 15.38,
+      "sl": -7.69,
+      "entry": 0.003185,
+      "stop": 0.00294,
+      "target": 0.003675,
+      "trigger": "Filled: Dec 24 UTC close above 0.003125",
+      "mark": 0.00307,
+      "status": "live long",
+      "conviction": "high (5%)"
+    },
+    {
+      "id": "POS-002",
+      "pair": "ZEC",
+      "side": "long",
+      "tp": 12.58,
+      "sl": -6.23,
+      "entry": 808.35,
+      "stop": 758,
+      "target": 910,
+      "trigger": "Filled: Dec 24 UTC close above 800",
+      "mark": 806.2,
+      "status": "live long",
+      "conviction": "high (5%)"
+    },
+    {
+      "id": "A",
+      "pair": "BTC",
+      "side": "long",
+      "tp": 8.66,
+      "sl": -3.68,
+      "entry": 50250,
+      "stop": 48400,
+      "target": 54600,
+      "trigger": "UTC daily close above 50,000",
+      "mark": 49225.8,
+      "dec25_utc_close": 49882.9,
+      "status": "armed, not triggered",
+      "conviction": "standard"
+    },
+    {
+      "id": "B",
+      "pair": "HYPE",
+      "side": "long",
+      "tp": 10.5,
+      "sl": -5.25,
+      "entry": 72.4,
+      "stop": 68.6,
+      "target": 80,
+      "trigger": "UTC daily close above 72.20",
+      "mark": 69.113,
+      "dec25_utc_close": 69.925,
+      "status": "armed, not triggered",
+      "conviction": "standard"
+    },
+    {
+      "id": "E",
+      "pair": "STRK",
+      "side": "short",
+      "tp": 17.11,
+      "sl": -8.55,
+      "entry": 0.0678,
+      "stop": 0.0736,
+      "target": 0.0562,
+      "trigger": "Tags 0.0710-0.0728, then a 4H close back below 0.0680",
+      "mark": 0.05979,
+      "dec25_utc_close": 0.06252,
+      "status": "armed, not triggered",
+      "conviction": "standard"
+    },
+    {
+      "id": "F",
+      "pair": "WLD",
+      "side": "long",
+      "tp": 14.6,
+      "sl": -7.3,
+      "entry": 0.274,
+      "stop": 0.254,
+      "target": 0.314,
+      "trigger": "UTC daily close above 0.2733",
+      "mark": 0.2591,
+      "dec25_utc_close": 0.2606,
+      "status": "armed, not triggered",
+      "conviction": "standard"
+    }
   ],
+  "armed_setups_note": "Panel lists 2 live longs and 4 armed setups. tp and sl are percent moves from the planned or filled entry, not from the current mark. For the STRK short, tp is the profit if price falls to the target.",
+  "market": {
+    "fear_greed": 15,
+    "fear_greed_label": "Extreme Fear",
+    "source": "OKX public swap tickers and 1Dutc/4H candles",
+    "as_of_utc": "2026-12-26T12:49:32Z"
+  },
+  "last_updated": "2026-12-26T12:50:26Z",
+  "last_updated_ct": "2026-12-26 06:50 CT",
+  "status": "7-AGENT DESK • 2 LONGS LIVE (PUMP, ZEC) • $486,544 (-2.69%) • 4 ARMED • PAPER ONLY",
   "alerts": [
     "CLUSTER BREACH: correlated long risk $50k (10.3%) vs 8% cap — new correlated longs VETOED until under 8%",
     "Risk Officer 15-min enforcement routine active",
     "Paper only — no real orders"
   ],
-  "last_updated": "2026-12-26T12:50:00Z",
-  "status": "2 OPEN HIGHS • CLUSTER CAP HIT • RISK OFFICER VETO ON NEW CORRELATED LONGS"
+  "alerts_note": "Carried forward from the 2026-12-26 12:50 UTC status commit f452cd4e. The 8% cluster cap is that Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt)."
 }
