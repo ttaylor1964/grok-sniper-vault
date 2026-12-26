@@ -5,341 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#020208">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>GROK SNIPER VAULT</title>
+<title>GROK SNIPER DESK</title>
 <link rel="manifest" href="/manifest.json">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body {
-    background: #020208;
-    color: #00ff9d;
-    font-family: 'Rajdhani', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  #canvas-container {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .overlay {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    padding: 12px;
-  }
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .logo {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: 1.6rem;
-    letter-spacing: 1px;
-    text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d;
-    line-height: 1.1;
-  }
-  .logo span { color: #ff00aa; text-shadow: 0 0 20px #ff00aa, 0 0 40px #ff00aa; }
-  .status {
-    font-size: 0.65rem;
-    opacity: 0.7;
-    letter-spacing: 0.5px;
-    text-align: right;
-    max-width: 160px;
-  }
-  .live-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: #00ff9d;
-    border-radius: 50%;
-    margin-right: 4px;
-    animation: pulse 1.2s infinite;
-    box-shadow: 0 0 8px #00ff9d;
-  }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  @media (min-width: 700px) {
-    .grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (min-width: 1100px) {
-    .grid { grid-template-columns: 280px 1fr 280px; }
-  }
-  .panel {
-    background: rgba(2,2,8,0.75);
-    border: 1px solid rgba(0,255,157,0.3);
-    border-radius: 12px;
-    padding: 12px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 25px rgba(0,255,157,0.15), inset 0 0 30px rgba(0,255,157,0.03);
-  }
-  .panel h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    color: #ff00aa;
-    margin-bottom: 8px;
-    text-shadow: 0 0 10px #ff00aa;
-  }
-  .equity-big {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(2rem, 8vw, 2.8rem);
-    font-weight: 900;
-    text-shadow: 0 0 30px #00ff9d, 0 0 60px #00ff9d;
-    animation: glow 2.5s ease-in-out infinite alternate;
-  }
-  @keyframes glow {
-    from { text-shadow: 0 0 20px #00ff9d; }
-    to { text-shadow: 0 0 40px #00ff9d, 0 0 80px #00ff9d; }
-  }
-  .up { color: #00ff9d; }
-  .down { color: #ff5555; }
-  .progress {
-    height: 10px;
-    background: #111;
-    border-radius: 5px;
-    margin: 8px 0;
-    overflow: hidden;
-    border: 1px solid rgba(0,255,157,0.3);
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #00ff9d, #00aaff, #ff00aa);
-    box-shadow: 0 0 15px #00ff9d;
-    transition: width 0.6s ease;
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(0,255,157,0.12);
-    font-size: 0.9rem;
-  }
-  .meme-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .meme-card {
-    border: 1px solid rgba(255,0,170,0.5);
-    border-radius: 8px;
-    padding: 8px;
-    background: rgba(255,0,170,0.08);
-    text-align: center;
-    font-size: 0.8rem;
-    box-shadow: 0 0 12px rgba(255,0,170,0.2);
-  }
-  .meme-card strong {
-    display: block;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1rem;
-    color: #00ff9d;
-    text-shadow: 0 0 8px #00ff9d;
-    margin: 2px 0;
-  }
-  .footer {
-    text-align: center;
-    padding: 16px 8px 8px;
-    font-size: 0.65rem;
-    letter-spacing: 1px;
-    opacity: 0.5;
-  }
-  #last-updated { font-size: 0.65rem; opacity: 0.6; margin-top: 4px; }
+  body { background:#020208; color:#00ff9d; font-family:'Rajdhani',sans-serif; min-height:100vh; }
+  #canvas-container { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .overlay { position:relative; z-index:1; padding:12px; min-height:100vh; }
+  .header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
+  .logo { font-family:'Orbitron',sans-serif; font-weight:900; font-size:1.7rem; letter-spacing:1px; text-shadow:0 0 20px #00ff9d; line-height:1.1; }
+  .logo span { color:#ff00aa; text-shadow:0 0 20px #ff00aa; }
+  .live { font-size:0.7rem; opacity:0.8; text-align:right; }
+  .live-dot { display:inline-block; width:8px; height:8px; background:#00ff9d; border-radius:50%; margin-right:4px; animation:pulse 1.2s infinite; box-shadow:0 0 8px #00ff9d; }
+  @keyframes pulse { 50% { opacity:0.3; } }
+  .grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  @media (min-width:720px) { .grid { grid-template-columns:1fr 1fr; } }
+  @media (min-width:1100px) { .grid { grid-template-columns:repeat(3,1fr); } }
+  .panel { background:rgba(2,2,8,0.75); border:1px solid rgba(0,255,157,0.3); border-radius:12px; padding:12px; backdrop-filter:blur(10px); box-shadow:0 0 20px rgba(0,255,157,0.12); }
+  .panel h3 { font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:1.5px; color:#ff00aa; margin-bottom:8px; }
+  .equity-big { font-family:'Orbitron',sans-serif; font-size:clamp(2rem,7vw,2.6rem); font-weight:900; text-shadow:0 0 25px #00ff9d; }
+  .up { color:#00ff9d; } .down { color:#ff5555; }
+  .progress { height:8px; background:#111; border-radius:4px; margin:6px 0; overflow:hidden; }
+  .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#00ff9d,#ff00aa); transition:width .5s; }
+  .row { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid rgba(0,255,157,0.1); font-size:0.9rem; }
+  .agents-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .agent-card { background:rgba(0,255,157,0.06); border:1px solid rgba(0,255,157,0.25); border-radius:8px; padding:6px; text-align:center; font-size:0.75rem; }
+  .agent-card strong { display:block; font-family:'Orbitron',sans-serif; color:#00ff9d; }
+  .footer { text-align:center; padding:12px; font-size:0.65rem; opacity:0.6; }
 </style>
 </head>
 <body>
 <div id="canvas-container"></div>
 <div class="overlay">
   <div class="header">
-    <div class="logo">GROK<br><span>SNIPER</span></div>
-    <div class="status"><span class="live-dot"></span>LIVE<br>HYPERION-7<br>PAPER ONLY</div>
+    <div class="logo">GROK<br><span>SNIPER DESK</span></div>
+    <div class="live"><span class="live-dot"></span>7-AGENT LIVE<br>PAPER ONLY</div>
   </div>
 
   <div class="grid">
     <div class="panel">
       <h3>PORTFOLIO EQUITY</h3>
       <div class="equity-big" id="equity">$500,000</div>
-      <div class="up" id="pnl">+0.00% (24H)</div>
+      <div class="up" id="pnl">+0.00%</div>
     </div>
-
     <div class="panel">
-      <h3>MISSION PROGRESS</h3>
-      <div id="mission-text">$500,000 → $750,000</div>
+      <h3>MISSION</h3>
+      <div id="mission">$500k → $750k</div>
       <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
-      <div style="font-size:0.8rem; opacity:0.7;" id="progress-label">0% • $250,000 to moon</div>
+      <div id="progress-label" style="font-size:0.8rem;opacity:0.7;">0% • $250k remaining</div>
     </div>
-
     <div class="panel">
       <h3>RISK</h3>
-      <div class="row"><span>Risk Score</span><span id="risk-score">12 / 100</span></div>
-      <div class="row"><span>Leverage</span><span id="leverage">0x</span></div>
-      <div class="row"><span>Drawdown</span><span id="drawdown">0%</span></div>
+      <div class="row"><span>Score</span><span id="risk">12/100</span></div>
+      <div class="row"><span>Leverage</span><span id="lev">0x</span></div>
+      <div class="row"><span>Drawdown</span><span id="dd">0%</span></div>
     </div>
-
+    <div class="panel" style="grid-column:1/-1;">
+      <h3>AGENT CHAIN</h3>
+      <div class="agents-grid" id="agents"></div>
+    </div>
     <div class="panel">
       <h3>TOP MOVERS</h3>
       <div id="movers"></div>
     </div>
-
     <div class="panel">
-      <h3>AGENT NETWORK</h3>
-      <div id="agents"></div>
-    </div>
-
-    <div class="panel">
-      <h3>ARMED SETUPS</h3>
-      <div class="meme-cards" id="setups"></div>
+      <h3>ARMED / ACTIVE</h3>
+      <div id="setups"></div>
     </div>
   </div>
-
-  <div class="footer">
-    <div id="status-msg">// ALL SYSTEMS OPERATIONAL</div>
-    <div id="last-updated">Last updated: --</div>
-  </div>
+  <div class="footer" id="status">// ALL SYSTEMS OPERATIONAL • CHIEF OF STAFF COORDINATING</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 container.appendChild(renderer.domElement);
-
-const ambient = new THREE.AmbientLight(0x00ff9d, 0.4);
-scene.add(ambient);
-const point1 = new THREE.PointLight(0x00ff9d, 3, 60);
-point1.position.set(4, 4, 6);
-scene.add(point1);
-const point2 = new THREE.PointLight(0xff00aa, 2, 50);
-point2.position.set(-4, -2, 4);
-scene.add(point2);
-
-const diamondGeo = new THREE.OctahedronGeometry(2.2, 0);
-const diamondMat = new THREE.MeshPhongMaterial({
-  color: 0x00ff9d,
-  emissive: 0x00ff9d,
-  emissiveIntensity: 0.8,
-  transparent: true,
-  opacity: 0.65,
-  shininess: 120
-});
-const diamond = new THREE.Mesh(diamondGeo, diamondMat);
-scene.add(diamond);
-const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, wireframe: true, transparent: true, opacity: 0.5 });
-const wireDiamond = new THREE.Mesh(diamondGeo, wireMat);
-scene.add(wireDiamond);
-
-function createRing(radius, color, speed) {
-  const geo = new THREE.TorusGeometry(radius, 0.03, 16, 100);
-  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7 });
-  const ring = new THREE.Mesh(geo, mat);
-  ring.userData.speed = speed;
-  scene.add(ring);
-  return ring;
-}
-const ring1 = createRing(3.2, 0xff00aa, 0.01);
-const ring2 = createRing(3.9, 0x00ff9d, -0.006);
-const ring3 = createRing(4.6, 0xaa00ff, 0.004);
-
-const particleCount = 300;
-const positions = new Float32Array(particleCount * 3);
-for (let i = 0; i < particleCount * 3; i++) positions[i] = (Math.random() - 0.5) * 24;
-const particleGeo = new THREE.BufferGeometry();
-particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-const particleMat = new THREE.PointsMaterial({ color: 0x00ff9d, size: 0.05, transparent: true, opacity: 0.7 });
-const particles = new THREE.Points(particleGeo, particleMat);
-scene.add(particles);
-
-camera.position.z = 9;
-
-function animate() {
-  requestAnimationFrame(animate);
-  diamond.rotation.y += 0.006;
-  diamond.rotation.x += 0.003;
-  wireDiamond.rotation.copy(diamond.rotation);
-  ring1.rotation.x += ring1.userData.speed;
-  ring1.rotation.y += ring1.userData.speed * 0.4;
-  ring2.rotation.x += ring2.userData.speed;
-  ring2.rotation.z += ring2.userData.speed * 0.3;
-  ring3.rotation.y += ring3.userData.speed;
-  particles.rotation.y += 0.0015;
-  renderer.render(scene, camera);
-}
+scene.add(new THREE.AmbientLight(0x00ff9d, 0.4));
+const p1 = new THREE.PointLight(0x00ff9d, 3, 60); p1.position.set(4,4,6); scene.add(p1);
+const p2 = new THREE.PointLight(0xff00aa, 2, 50); p2.position.set(-4,-2,4); scene.add(p2);
+const geo = new THREE.OctahedronGeometry(2.2,0);
+const mat = new THREE.MeshPhongMaterial({ color:0x00ff9d, emissive:0x00ff9d, emissiveIntensity:0.8, transparent:true, opacity:0.65 });
+const diamond = new THREE.Mesh(geo, mat); scene.add(diamond);
+const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0x00ff9d, wireframe:true, transparent:true, opacity:0.5 })); scene.add(wire);
+function ring(r,c,s){ const g=new THREE.TorusGeometry(r,0.03,16,100); const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.7}); const o=new THREE.Mesh(g,m); o.userData.s=s; scene.add(o); return o; }
+const r1=ring(3.2,0xff00aa,0.01), r2=ring(3.9,0x00ff9d,-0.006), r3=ring(4.6,0xaa00ff,0.004);
+const pc=300, pos=new Float32Array(pc*3); for(let i=0;i<pc*3;i++) pos[i]=(Math.random()-0.5)*24;
+const pg=new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos,3));
+scene.add(new THREE.Points(pg, new THREE.PointsMaterial({color:0x00ff9d,size:0.05,transparent:true,opacity:0.7})));
+camera.position.z=9;
+function animate(){ requestAnimationFrame(animate); diamond.rotation.y+=0.006; diamond.rotation.x+=0.003; wire.rotation.copy(diamond.rotation); r1.rotation.x+=r1.userData.s; r2.rotation.x+=r2.userData.s; r3.rotation.y+=r3.userData.s; renderer.render(scene,camera); }
 animate();
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-async function fetchStatus() {
+const AGENT_ORDER = ['Chief of Staff','Market Scout','Strategy Researcher','Validator','Portfolio Manager','Risk Officer','Execution Trader'];
+async function load(){
   try {
-    const res = await fetch('/status.json?t=' + Date.now());
-    if (!res.ok) return;
-    const data = await res.json();
-    updateUI(data);
-  } catch (e) {
-    console.warn('Status fetch failed', e);
-  }
+    const r = await fetch('/status.json?t='+Date.now());
+    if(!r.ok) return;
+    const d = await r.json();
+    document.getElementById('equity').textContent = '$'+d.equity.toLocaleString();
+    const p = document.getElementById('pnl');
+    p.textContent = (d.pnl_pct>=0?'+':'')+d.pnl_pct.toFixed(2)+'%';
+    p.className = d.pnl_pct>=0?'up':'down';
+    document.getElementById('mission').textContent = '$'+d.equity.toLocaleString()+' → $'+d.goal.toLocaleString();
+    document.getElementById('progress-fill').style.width = (d.progress_pct||0)+'%';
+    document.getElementById('progress-label').textContent = (d.progress_pct||0).toFixed(1)+'% • $'+(d.goal-d.equity).toLocaleString()+' remaining';
+    document.getElementById('risk').textContent = (d.risk_score||12)+'/100';
+    document.getElementById('lev').textContent = (d.leverage||0)+'x';
+    document.getElementById('dd').textContent = (d.drawdown||0)+'%';
+    const agents = document.getElementById('agents');
+    agents.innerHTML = AGENT_ORDER.map(name => {
+      const key = name.toLowerCase().replace(/ /g,'').replace('ofstaff','');
+      const status = (d.agents && d.agents[key]) || 'READY';
+      return `<div class="agent-card"><strong>${name}</strong>${status}</div>`;
+    }).join('');
+    document.getElementById('movers').innerHTML = (d.top_movers||[]).map(m=>`<div class="row"><span>${m.pair}</span><span class="up">+${m.change.toFixed(2)}%</span></div>`).join('');
+    document.getElementById('setups').innerHTML = (d.armed_setups||[]).map(s=>`<div class="row"><span>${s.pair}</span><span>TP +${s.tp}% / SL ${s.sl}%</span></div>`).join('') || '<div class="row">None armed</div>';
+    document.getElementById('status').textContent = '// ' + (d.status || 'CHIEF OF STAFF COORDINATING');
+  } catch(e){}
 }
-
-function updateUI(d) {
-  document.getElementById('equity').textContent = '$' + d.equity.toLocaleString();
-  const pnlEl = document.getElementById('pnl');
-  const sign = d.pnl_pct >= 0 ? '+' : '';
-  pnlEl.textContent = sign + d.pnl_pct.toFixed(2) + '% (24H)';
-  pnlEl.className = d.pnl_pct >= 0 ? 'up' : 'down';
-
-  document.getElementById('mission-text').textContent = '$' + d.equity.toLocaleString() + ' → $' + d.goal.toLocaleString();
-  document.getElementById('progress-fill').style.width = d.progress_pct + '%';
-  const remaining = d.goal - d.equity;
-  document.getElementById('progress-label').textContent = d.progress_pct.toFixed(1) + '% • $' + remaining.toLocaleString() + ' to moon';
-
-  document.getElementById('risk-score').textContent = d.risk_score + ' / 100';
-  document.getElementById('leverage').textContent = d.leverage + 'x';
-  document.getElementById('drawdown').textContent = d.drawdown + '%';
-
-  const movers = document.getElementById('movers');
-  movers.innerHTML = d.top_movers.map(m => 
-    `<div class="row"><span>${m.pair}</span><span class="up">+${m.change.toFixed(2)}%</span></div>`
-  ).join('');
-
-  const agents = document.getElementById('agents');
-  agents.innerHTML = Object.entries(d.agents).map(([k,v]) => 
-    `<div class="row"><span>${k.toUpperCase()}</span><span class="up">${v}</span></div>`
-  ).join('');
-
-  const setups = document.getElementById('setups');
-  setups.innerHTML = d.armed_setups.map(s => 
-    `<div class="meme-card"><strong>${s.pair}</strong>TP +${s.tp}%<br>SL ${s.sl}%</div>`
-  ).join('');
-
-  document.getElementById('status-msg').textContent = '// ' + (d.status || 'ALL SYSTEMS OPERATIONAL');
-  if (d.last_updated) {
-    const dt = new Date(d.last_updated);
-    document.getElementById('last-updated').textContent = 'Last updated: ' + dt.toLocaleTimeString();
-  }
-}
-
-fetchStatus();
-setInterval(fetchStatus, 60000);
+load(); setInterval(load, 45000);
 </script>
 </body>
 </html>
