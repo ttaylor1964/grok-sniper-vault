@@ -1,16 +1,16 @@
 {
-  "equity": 486544.05,
-  "pnl_24h": -1953.31,
-  "pnl_pct": -2.69,
-  "progress_pct": -5.38,
+  "equity": 491113.9,
+  "pnl_24h": 2616.54,
+  "pnl_pct": -1.78,
+  "progress_pct": -3.55,
   "goal": 750000,
   "starting_equity": 500000,
   "target_date": "2027-12-31",
-  "open_pnl": -12802.22,
+  "open_pnl": -8232.37,
   "realized_pnl": -653.73,
   "risk_score": 10,
-  "leverage": 1.47,
-  "drawdown": 2.69,
+  "leverage": 1.46,
+  "drawdown": 1.78,
   "paper_only": true,
   "position": "2 LONG (PUMP, ZEC)",
   "open_positions": [
@@ -20,15 +20,15 @@
       "side": "long",
       "conviction": "high (5%)",
       "entry": 0.003185,
-      "mark": 0.00307,
+      "mark": 0.003087,
       "dec25_utc_close": 0.003174,
       "stop": 0.00294,
       "target": 0.003675,
       "qty": 102040816,
-      "notional": 313265.31,
+      "notional": 315000,
       "leverage": 0.64,
-      "unrealized_pnl": -11734.69,
-      "unrealized_r": -0.47,
+      "unrealized_pnl": -10000,
+      "unrealized_r": -0.4,
       "status": "open"
     },
     {
@@ -37,62 +37,62 @@
       "side": "long",
       "conviction": "high (5%)",
       "entry": 808.35,
-      "mark": 806.2,
+      "mark": 811.91,
       "dec25_utc_close": 810.9,
       "stop": 758,
       "target": 910,
       "qty": 496.5243,
-      "notional": 400297.89,
+      "notional": 403133.04,
       "leverage": 0.82,
-      "unrealized_pnl": -1067.53,
-      "unrealized_r": -0.04,
+      "unrealized_pnl": 1767.63,
+      "unrealized_r": 0.07,
       "status": "open"
     }
   ],
   "closed_trades": [],
   "agents": {
-    "chief": "COORDINATING 7-AGENT DESK",
-    "chiefofstaff": "COORDINATING 7-AGENT DESK",
-    "chief_of_staff": "COORDINATING 7-AGENT DESK",
-    "marketscout": "SCANNED 43, NO NEW TRIGGER",
-    "market_scout": "SCANNED 43, NO NEW TRIGGER",
+    "chief": "MORNING BRIEFING COMPLETE",
+    "chiefofstaff": "MORNING BRIEFING COMPLETE",
+    "chief_of_staff": "MORNING BRIEFING COMPLETE",
+    "marketscout": "SCANNED 43 (5/43 GREEN), NO TRIGGER",
+    "market_scout": "SCANNED 43 (5/43 GREEN), NO TRIGGER",
     "strategyresearcher": "4 ARMED, NONE TRIGGERED",
     "strategy_researcher": "4 ARMED, NONE TRIGGERED",
     "validator": "GATES ON FILE, NO NEW PROPOSAL",
-    "portfoliomanager": "2 LONGS LIVE, 5% EACH",
-    "portfolio_manager": "2 LONGS LIVE, 5% EACH",
-    "riskofficer": "STOPS INTACT, 1.47x, DD 2.69%",
-    "risk_officer": "STOPS INTACT, 1.47x, DD 2.69%",
+    "portfoliomanager": "2 LONGS LIVE, 5% EACH (1.46x)",
+    "portfolio_manager": "2 LONGS LIVE, 5% EACH (1.46x)",
+    "riskofficer": "STOPS INTACT, 1.46x, DD 1.78%",
+    "risk_officer": "STOPS INTACT, 1.46x, DD 1.78%",
     "executiontrader": "2 LIVE LONGS, NO NEW FILL",
     "execution_trader": "2 LIVE LONGS, NO NEW FILL"
   },
   "top_movers": [
     {
       "pair": "USELESS",
-      "change": 8.09,
-      "last": 0.12634,
+      "change": 7.68,
+      "last": 0.12474,
       "window": "24h"
     },
     {
       "pair": "TAO",
-      "change": 2.7,
-      "last": 175.92,
+      "change": 5.76,
+      "last": 179.56,
       "window": "24h"
     },
     {
       "pair": "NOT",
-      "change": 1.74,
-      "last": 0.0002925,
+      "change": 0.76,
+      "last": 0.0002922,
       "window": "24h"
     },
     {
       "pair": "HYPE",
-      "change": -0.78,
-      "last": 69.113,
+      "change": 0.38,
+      "last": 69.782,
       "window": "24h"
     }
   ],
-  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-26 06:49 CT. Ranked by 24h change. Only USELESS, TAO and NOT are up; HYPE is the next highest and is slightly down.",
+  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-26 08:19 CT. Ranked by 24h change. 5/43 pairs green.",
   "armed_setups": [
     {
       "id": "POS-001",
@@ -104,7 +104,7 @@
       "stop": 0.00294,
       "target": 0.003675,
       "trigger": "Filled: Dec 24 UTC close above 0.003125",
-      "mark": 0.00307,
+      "mark": 0.003087,
       "status": "live long",
       "conviction": "high (5%)"
     },
@@ -118,7 +118,7 @@
       "stop": 758,
       "target": 910,
       "trigger": "Filled: Dec 24 UTC close above 800",
-      "mark": 806.2,
+      "mark": 811.91,
       "status": "live long",
       "conviction": "high (5%)"
     },
@@ -132,7 +132,7 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 49225.8,
+      "mark": 49376,
       "dec25_utc_close": 49882.9,
       "status": "armed, not triggered",
       "conviction": "standard"
@@ -147,7 +147,7 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20",
-      "mark": 69.113,
+      "mark": 69.782,
       "dec25_utc_close": 69.925,
       "status": "armed, not triggered",
       "conviction": "standard"
@@ -162,7 +162,7 @@
       "stop": 0.0736,
       "target": 0.0562,
       "trigger": "Tags 0.0710-0.0728, then a 4H close back below 0.0680",
-      "mark": 0.05979,
+      "mark": 0.05999,
       "dec25_utc_close": 0.06252,
       "status": "armed, not triggered",
       "conviction": "standard"
@@ -177,7 +177,7 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733",
-      "mark": 0.2591,
+      "mark": 0.2569,
       "dec25_utc_close": 0.2606,
       "status": "armed, not triggered",
       "conviction": "standard"
@@ -188,13 +188,13 @@
     "fear_greed": 15,
     "fear_greed_label": "Extreme Fear",
     "source": "OKX public swap tickers and 1Dutc/4H candles",
-    "as_of_utc": "2026-12-26T12:49:32Z"
+    "as_of_utc": "2026-12-26T14:20:49Z"
   },
-  "last_updated": "2026-12-26T12:50:26Z",
-  "last_updated_ct": "2026-12-26 06:50 CT",
-  "status": "7-AGENT DESK • 2 LONGS LIVE (PUMP, ZEC) • $486,544 (-2.69%) • 4 ARMED • PAPER ONLY",
+  "last_updated": "2026-12-26T14:20:49Z",
+  "last_updated_ct": "2026-12-26 08:19 CT",
+  "status": "7-AGENT DESK • 2 LONGS LIVE (PUMP, ZEC) • $491,114 (-1.78%) • 4 ARMED • PAPER ONLY",
   "alerts": [
-    "CLUSTER BREACH: correlated long risk $50k (10.3%) vs 8% cap — new correlated longs VETOED until under 8%",
+    "CLUSTER BREACH: correlated long risk $50k (10.2%) vs 8% cap — new correlated longs VETOED until under 8%",
     "Risk Officer 15-min enforcement routine active",
     "Paper only — no real orders"
   ],
