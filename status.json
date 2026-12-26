@@ -1,151 +1,27 @@
 {
-  "equity": 488497.36,
-  "pnl_24h": -11502.64,
-  "pnl_pct": -2.3,
-  "progress_pct": -4.6,
+  "equity": 500000,
+  "pnl_pct": 0,
+  "progress_pct": 0,
   "goal": 750000,
-  "starting_equity": 500000,
-  "target_date": "2027-12-31",
-  "open_pnl": -11066.82,
-  "realized_pnl": -435.82,
-  "risk_score": 10,
-  "leverage": 1.46,
-  "drawdown": 2.3,
-  "paper_only": true,
-  "position": "2 LONG (PUMP, ZEC)",
-  "open_positions": [
-    {
-      "id": "POS-001",
-      "pair": "PUMP",
-      "side": "long",
-      "conviction": "high (5%)",
-      "entry": 0.003185,
-      "mark": 0.00308,
-      "stop": 0.00294,
-      "target": 0.003675,
-      "qty": 102040816,
-      "notional": 314285.71,
-      "leverage": 0.65,
-      "unrealized_pnl": -10714.29,
-      "unrealized_r": -0.43
-    },
-    {
-      "id": "POS-002",
-      "pair": "ZEC",
-      "side": "long",
-      "conviction": "high (5%)",
-      "entry": 808.35,
-      "mark": 807.64,
-      "stop": 758,
-      "target": 910,
-      "qty": 496.5243,
-      "notional": 401012.89,
-      "leverage": 0.8,
-      "unrealized_pnl": -352.53,
-      "unrealized_r": -0.01
-    }
-  ],
-  "closed_trades": [],
+  "risk_score": 12,
+  "leverage": 0,
+  "drawdown": 0,
   "agents": {
-    "scout": "SCANNED 07:56 CT, PUMP & ZEC CONFIRMED",
-    "depth": "PASSED PUMP & ZEC LIQUIDITY",
-    "target": "2 TRIGGERED, 4 ARMED",
-    "sizer": "5% HIGH-CONVICTION SIZED (1.46x)",
-    "trader": "2 LIVE LONGS: PUMP, ZEC",
-    "guard": "STOPS INTACT, 10% OPEN RISK"
+    "chiefofstaff": "COORDINATING",
+    "marketscout": "SCANNING",
+    "strategyresearcher": "READY",
+    "validator": "READY",
+    "portfoliomanager": "READY",
+    "riskofficer": "MONITORING",
+    "executiontrader": "STANDBY"
   },
   "top_movers": [
-    {
-      "pair": "GALA",
-      "change": 7.36,
-      "last": 0.0009072,
-      "window": "24h"
-    },
-    {
-      "pair": "ZEC",
-      "change": 6.29,
-      "last": 807.64,
-      "window": "24h"
-    },
-    {
-      "pair": "PUMP",
-      "change": 3.32,
-      "last": 0.00308,
-      "window": "24h"
-    },
-    {
-      "pair": "XRP",
-      "change": 2.97,
-      "last": 0.8175,
-      "window": "24h"
-    }
+    {"pair": "HYPE", "change": 24.87},
+    {"pair": "PUMP", "change": 31.09},
+    {"pair": "MEME", "change": 18.21},
+    {"pair": "ZEC", "change": 17.33}
   ],
-  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-25 07:56 CT. GALA is watch-only.",
-  "armed_setups": [
-    {
-      "id": "A",
-      "pair": "BTC",
-      "side": "long",
-      "tp": 8.66,
-      "sl": -3.68,
-      "entry": 50250,
-      "stop": 48400,
-      "target": 54600,
-      "trigger": "UTC daily close above 50,000",
-      "mark": 49741.7,
-      "status": "armed, not triggered",
-      "conviction": "standard"
-    },
-    {
-      "id": "B",
-      "pair": "HYPE",
-      "side": "long",
-      "tp": 10.5,
-      "sl": -5.25,
-      "entry": 72.4,
-      "stop": 68.6,
-      "target": 80,
-      "trigger": "UTC daily close above 72.20",
-      "mark": 69.404,
-      "status": "armed, not triggered",
-      "conviction": "standard"
-    },
-    {
-      "id": "E",
-      "pair": "STRK",
-      "side": "short",
-      "tp": 17.11,
-      "sl": -8.55,
-      "entry": 0.0678,
-      "stop": 0.0736,
-      "target": 0.0562,
-      "trigger": "Tags 0.0710-0.0728, then a 4H close back below 0.0680",
-      "mark": 0.06222,
-      "status": "armed, not triggered",
-      "conviction": "standard"
-    },
-    {
-      "id": "F",
-      "pair": "WLD",
-      "side": "long",
-      "tp": 14.6,
-      "sl": -7.3,
-      "entry": 0.274,
-      "stop": 0.254,
-      "target": 0.314,
-      "trigger": "UTC daily close above 0.2733",
-      "mark": 0.2588,
-      "status": "armed, not triggered",
-      "conviction": "standard"
-    }
-  ],
-  "armed_setups_note": "tp and sl are percent moves from the planned entry, not from the current mark. For the STRK short, tp is the profit if price falls to the target.",
-  "market": {
-    "fear_greed": 15,
-    "fear_greed_label": "Extreme Fear",
-    "source": "OKX public swap tickers and candles"
-  },
-  "last_updated": "2026-12-25T13:56:42Z",
-  "last_updated_ct": "2026-12-25 07:56 CT",
-  "status": "2 LONGS LIVE (PUMP, ZEC) • $488,497 (-2.3%) • 4 ARMED • PAPER ONLY"
+  "armed_setups": [],
+  "last_updated": "2026-12-26T06:50:00Z",
+  "status": "7-AGENT DESK ONLINE • AWAITING HIGH-CONVICTION TRIGGERS"
 }
