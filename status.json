@@ -1,16 +1,16 @@
 {
-  "equity": 486777.75,
-  "pnl_24h": -7674.15,
-  "pnl_pct": -2.64,
-  "progress_pct": -5.29,
+  "equity": 501087.17,
+  "pnl_24h": 4557.21,
+  "pnl_pct": 0.22,
+  "progress_pct": 0.43,
   "goal": 750000,
   "starting_equity": 500000,
   "target_date": "2027-12-31",
-  "open_pnl": -11767.63,
-  "realized_pnl": -1454.62,
+  "open_pnl": 2581.93,
+  "realized_pnl": -1494.75,
   "risk_score": 10,
-  "leverage": 0.8,
-  "drawdown": 2.64,
+  "leverage": 0.81,
+  "drawdown": 0.0,
   "paper_only": true,
   "position": "1 LONG (ZEC)",
   "open_positions": [
@@ -20,14 +20,14 @@
       "side": "long",
       "conviction": "high (5%)",
       "entry": 808.35,
-      "mark": 784.65,
+      "mark": 813.55,
       "stop": 758,
       "target": 910,
       "qty": 496.5243,
-      "notional": 389597.79,
-      "leverage": 0.8,
-      "unrealized_pnl": -11767.63,
-      "unrealized_r": -0.47,
+      "notional": 403947.34,
+      "leverage": 0.81,
+      "unrealized_pnl": 2581.93,
+      "unrealized_r": 0.1,
       "status": "open",
       "dec27_utc_close": 795.31
     }
@@ -45,48 +45,48 @@
     }
   ],
   "agents": {
-    "chief": "MORNING BRIEFING COMPLETE",
-    "market_scout": "SCANNED 43 (1/43 GREEN), F&G 13, NO TRIGGER",
-    "marketscout": "SCANNED 43 (1/43 GREEN), F&G 13, NO TRIGGER",
-    "strategy_researcher": "3 ARMED (BTC, HYPE, WLD); STRK SHORT RETIRED STALE",
-    "strategyresearcher": "3 ARMED (BTC, HYPE, WLD); STRK SHORT RETIRED STALE",
-    "validator": "GATES ON FILE, NO NEW PROPOSAL",
-    "portfolio_manager": "1 LONG LIVE (ZEC 5%), 0.8x",
-    "portfoliomanager": "1 LONG LIVE (ZEC 5%), 0.8x",
-    "risk_officer": "ZEC STOP 758 INTACT, DAY -1.96%, NO HALT",
-    "riskofficer": "ZEC STOP 758 INTACT, DAY -1.96%, NO HALT",
-    "execution_trader": "PUMP STOP EXIT 05:36Z LOGGED; NO NEW FILLS; FUNDING CHARGED",
-    "executiontrader": "PUMP STOP EXIT 05:36Z LOGGED; NO NEW FILLS; FUNDING CHARGED",
-    "chief_of_staff": "MORNING BRIEFING COMPLETE",
-    "chiefofstaff": "MORNING BRIEFING COMPLETE"
+    "chief": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER",
+    "market_scout": "PRIORITY ALERT PUMP (0.003436, 2.16x VOL); 4/43 GREEN, F&G 13",
+    "marketscout": "PRIORITY ALERT PUMP (0.003436, 2.16x VOL); 4/43 GREEN, F&G 13",
+    "strategy_researcher": "DRAFTING PUMP LONG RE-ENTRY RULES; 3 ARMED (BTC, HYPE, WLD)",
+    "strategyresearcher": "DRAFTING PUMP LONG RE-ENTRY RULES; 3 ARMED (BTC, HYPE, WLD)",
+    "validator": "STANDBY FOR PUMP RE-ENTRY PROPOSAL",
+    "portfolio_manager": "1 LONG LIVE (ZEC 5%), 0.81x",
+    "portfoliomanager": "1 LONG LIVE (ZEC 5%), 0.81x",
+    "risk_officer": "ZEC STOP 758 INTACT, NO CLUSTER VETO, NO HALT",
+    "riskofficer": "ZEC STOP 758 INTACT, NO CLUSTER VETO, NO HALT",
+    "execution_trader": "16:00Z FUNDING CHARGED; NO NEW FILLS",
+    "executiontrader": "16:00Z FUNDING CHARGED; NO NEW FILLS",
+    "chief_of_staff": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER",
+    "chiefofstaff": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER"
   },
   "top_movers": [
     {
+      "pair": "ZEC",
+      "change": 1.36,
+      "last": 813.55,
+      "window": "24h"
+    },
+    {
+      "pair": "TRUMP",
+      "change": 0.77,
+      "last": 0.7477,
+      "window": "24h"
+    },
+    {
       "pair": "MEME",
-      "change": 6.21,
-      "last": 0.0003932,
+      "change": 0.54,
+      "last": 0.0003692,
       "window": "24h"
     },
     {
       "pair": "PUMP",
-      "change": -0.32,
-      "last": 0.003136,
-      "window": "24h"
-    },
-    {
-      "pair": "HYPE",
-      "change": -1.24,
-      "last": 68.61,
-      "window": "24h"
-    },
-    {
-      "pair": "SPX",
-      "change": -1.26,
-      "last": 0.2668,
+      "change": 0.53,
+      "last": 0.003417,
       "window": "24h"
     }
   ],
-  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-28 08:31 CT. Ranked by 24h change. 1/43 pairs green.",
+  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-28 15:02 CT. Ranked by 24h change. 4/43 pairs green.",
   "armed_setups": [
     {
       "id": "POS-002",
@@ -98,7 +98,7 @@
       "stop": 758,
       "target": 910,
       "trigger": "Filled: Dec 24 UTC close above 800",
-      "mark": 784.65,
+      "mark": 813.55,
       "status": "live long",
       "conviction": "high (5%)",
       "dec27_utc_close": 795.31
@@ -113,7 +113,7 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 48516.6,
+      "mark": 48666.6,
       "status": "armed",
       "conviction": "standard (3%) until DEPTH confirms breakout volume",
       "dec27_utc_close": 49256.1
@@ -128,7 +128,7 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20 (30-day high 72.19)",
-      "mark": 68.61,
+      "mark": 68.17,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec27_utc_close": 69.223
@@ -143,7 +143,7 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733 (Dec 18 range high)",
-      "mark": 0.2418,
+      "mark": 0.2401,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec27_utc_close": 0.2465
@@ -154,15 +154,15 @@
     "fear_greed": 13,
     "fear_greed_label": "Extreme Fear",
     "source": "OKX public swap tickers and 1Dutc candles",
-    "as_of_utc": "2026-12-28T14:32:57.767Z"
+    "as_of_utc": "2026-12-28T21:02:10Z"
   },
-  "last_updated": "2026-12-28T14:32:57.767Z",
-  "last_updated_ct": "2026-12-28 08:31 CT",
-  "status": "7-AGENT DESK • 1 LONG LIVE (ZEC) • $486,778 (-2.64%) • 3 ARMED • PAPER ONLY",
+  "last_updated": "2026-12-28T21:02:10Z",
+  "last_updated_ct": "2026-12-28 15:02 CT",
+  "status": "7-AGENT DESK \u2022 1 LONG LIVE (ZEC) \u2022 $501,087 (+0.22%) \u2022 3 ARMED + PUMP REVIEW \u2022 PAPER ONLY",
   "alerts": [
-    "PUMP long stopped at breakeven 05:36Z (-$324.92 after fees).",
-    "ZEC 784.65 vs stop 758 (Dec 28 low 766.03). Risk at stop ~$13,232 from mark.",
-    "Paper only — no real orders"
+    "Market Scout flagged PUMP (0.003417, 30d high 0.003503); routed to Strategy Researcher before 6:00 PM CT UTC close.",
+    "ZEC flipped green at 813.55 vs 808.35 entry (stop 758).",
+    "Paper only \u2014 no real orders"
   ],
   "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
 }
