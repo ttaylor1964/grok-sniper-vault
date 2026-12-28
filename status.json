@@ -1,16 +1,16 @@
 {
-  "equity": 494451.9,
-  "pnl_24h": 3338,
-  "pnl_pct": -1.11,
-  "progress_pct": -2.22,
+  "equity": 496529.96,
+  "pnl_24h": 8986.75,
+  "pnl_pct": -0.69,
+  "progress_pct": -1.39,
   "goal": 750000,
   "starting_equity": 500000,
   "target_date": "2027-12-31",
-  "open_pnl": -4676.45,
-  "realized_pnl": -871.65,
+  "open_pnl": -2380.48,
+  "realized_pnl": -1089.56,
   "risk_score": 10,
   "leverage": 1.46,
-  "drawdown": 1.11,
+  "drawdown": 0.69,
   "paper_only": true,
   "position": "2 LONG (PUMP, ZEC)",
   "open_positions": [
@@ -20,17 +20,16 @@
       "side": "long",
       "conviction": "high (5%)",
       "entry": 0.003185,
-      "mark": 0.003149,
-      "dec25_utc_close": 0.003174,
-      "stop": 0.00294,
+      "mark": 0.003255,
+      "stop": 0.003185,
       "target": 0.003675,
       "qty": 102040816,
-      "notional": 321326.53,
-      "leverage": 0.64,
-      "unrealized_pnl": -3673.47,
-      "unrealized_r": -0.15,
+      "notional": 332142.86,
+      "leverage": 0.67,
+      "unrealized_pnl": 7142.86,
+      "unrealized_r": 0.29,
       "status": "open",
-      "dec26_utc_close": 0.003126
+      "dec27_utc_close": 0.003347
     },
     {
       "id": "POS-002",
@@ -38,78 +37,77 @@
       "side": "long",
       "conviction": "high (5%)",
       "entry": 808.35,
-      "mark": 806.33,
-      "dec25_utc_close": 810.9,
+      "mark": 789.17,
       "stop": 758,
       "target": 910,
       "qty": 496.5243,
-      "notional": 400362.44,
-      "leverage": 0.82,
-      "unrealized_pnl": -1002.98,
-      "unrealized_r": -0.04,
+      "notional": 391842.08,
+      "leverage": 0.79,
+      "unrealized_pnl": -9523.34,
+      "unrealized_r": -0.38,
       "status": "open",
-      "dec26_utc_close": 803.86
+      "dec27_utc_close": 795.31
     }
   ],
   "closed_trades": [],
   "agents": {
-    "chief": "MORNING BRIEFING COMPLETE",
-    "chiefofstaff": "MORNING BRIEFING COMPLETE",
-    "chief_of_staff": "MORNING BRIEFING COMPLETE",
-    "marketscout": "SCANNED 43 (25/43 GREEN), NO TRIGGER",
-    "market_scout": "SCANNED 43 (25/43 GREEN), NO TRIGGER",
-    "strategyresearcher": "4 ARMED, NO CLOSE YET ON DEC 27",
-    "strategy_researcher": "4 ARMED, NO CLOSE YET ON DEC 27",
+    "chief": "EVENING BRIEFING COMPLETE",
+    "chiefofstaff": "EVENING BRIEFING COMPLETE",
+    "chief_of_staff": "EVENING BRIEFING COMPLETE",
+    "marketscout": "SCANNED 43 (8/43 GREEN), F&G 13, NO TRIGGER",
+    "market_scout": "SCANNED 43 (8/43 GREEN), F&G 13, NO TRIGGER",
+    "strategyresearcher": "4 ARMED, DEC 27 CLOSES FAILED; STRK SHORT GOING STALE",
+    "strategy_researcher": "4 ARMED, DEC 27 CLOSES FAILED; STRK SHORT GOING STALE",
     "validator": "GATES ON FILE, NO NEW PROPOSAL",
     "portfoliomanager": "2 LONGS LIVE, 5% EACH (1.46x)",
     "portfolio_manager": "2 LONGS LIVE, 5% EACH (1.46x)",
-    "riskofficer": "STOPS INTACT, 1.46x, DD 1.11%",
-    "risk_officer": "STOPS INTACT, 1.46x, DD 1.11%",
-    "executiontrader": "2 LIVE LONGS, NO NEW FILL",
-    "execution_trader": "2 LIVE LONGS, NO NEW FILL"
+    "riskofficer": "STOPS INTACT, PUMP AT BREAKEVEN, 1.46x, NO HALT",
+    "risk_officer": "STOPS INTACT, PUMP AT BREAKEVEN, 1.46x, NO HALT",
+    "executiontrader": "NO FILLS, NO EXITS; FUNDING CHARGED",
+    "execution_trader": "NO FILLS, NO EXITS; FUNDING CHARGED"
   },
   "top_movers": [
     {
-      "pair": "UNI",
-      "change": 4.3,
-      "last": 4.612,
-      "window": "24h"
-    },
-    {
-      "pair": "TAO",
-      "change": 4.11,
-      "last": 186.36,
-      "window": "24h"
-    },
-    {
-      "pair": "MEW",
-      "change": 2.53,
-      "last": 0.0002753,
+      "pair": "PUMP",
+      "change": 4.76,
+      "last": 0.003255,
       "window": "24h"
     },
     {
       "pair": "SPX",
-      "change": 2.47,
-      "last": 0.2697,
+      "change": 4.16,
+      "last": 0.273,
+      "window": "24h"
+    },
+    {
+      "pair": "MEW",
+      "change": 1.01,
+      "last": 0.0002691,
+      "window": "24h"
+    },
+    {
+      "pair": "UNI",
+      "change": 0.89,
+      "last": 4.53,
       "window": "24h"
     }
   ],
-  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-27 08:22 CT. Ranked by 24h change. 25/43 pairs green.",
+  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-27 20:16 CT. Ranked by 24h change. 8/43 pairs green.",
   "armed_setups": [
     {
       "id": "POS-001",
       "pair": "PUMP",
       "side": "long",
       "tp": 15.38,
-      "sl": -7.69,
+      "sl": 0,
       "entry": 0.003185,
-      "stop": 0.00294,
+      "stop": 0.003185,
       "target": 0.003675,
       "trigger": "Filled: Dec 24 UTC close above 0.003125",
-      "mark": 0.003149,
+      "mark": 0.003255,
       "status": "live long",
       "conviction": "high (5%)",
-      "dec26_utc_close": 0.003126
+      "dec27_utc_close": 0.003347
     },
     {
       "id": "POS-002",
@@ -121,10 +119,10 @@
       "stop": 758,
       "target": 910,
       "trigger": "Filled: Dec 24 UTC close above 800",
-      "mark": 806.33,
+      "mark": 789.17,
       "status": "live long",
       "conviction": "high (5%)",
-      "dec26_utc_close": 803.86
+      "dec27_utc_close": 795.31
     },
     {
       "id": "A",
@@ -136,11 +134,11 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 49742.3,
+      "mark": 48676.1,
       "dec25_utc_close": 49882.9,
       "status": "armed, not triggered",
       "conviction": "standard",
-      "dec26_utc_close": 49325.4
+      "dec27_utc_close": 49256.1
     },
     {
       "id": "B",
@@ -152,11 +150,11 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20",
-      "mark": 69.413,
+      "mark": 69,
       "dec25_utc_close": 69.925,
       "status": "armed, not triggered",
       "conviction": "standard",
-      "dec26_utc_close": 69.52
+      "dec27_utc_close": 69.223
     },
     {
       "id": "E",
@@ -168,11 +166,11 @@
       "stop": 0.0736,
       "target": 0.0562,
       "trigger": "Tags 0.0710-0.0728, then a 4H close back below 0.0680",
-      "mark": 0.06137,
+      "mark": 0.05762,
       "dec25_utc_close": 0.06252,
       "status": "armed, not triggered",
       "conviction": "standard",
-      "dec26_utc_close": 0.0611
+      "dec27_utc_close": 0.05865
     },
     {
       "id": "F",
@@ -184,27 +182,27 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733",
-      "mark": 0.2522,
+      "mark": 0.2457,
       "dec25_utc_close": 0.2606,
       "status": "armed, not triggered",
       "conviction": "standard",
-      "dec26_utc_close": 0.2554
+      "dec27_utc_close": 0.2465
     }
   ],
   "armed_setups_note": "Panel lists 2 live longs and 4 armed setups. tp and sl are percent moves from the planned or filled entry, not from the current mark. For the STRK short, tp is the profit if price falls to the target.",
   "market": {
-    "fear_greed": 16,
+    "fear_greed": 13,
     "fear_greed_label": "Extreme Fear",
     "source": "OKX public swap tickers and 1Dutc candles",
-    "as_of_utc": "2026-12-27T14:22:51Z"
+    "as_of_utc": "2026-12-28T02:16:20Z"
   },
-  "last_updated": "2026-12-27T14:22:51Z",
-  "last_updated_ct": "2026-12-27 08:22 CT",
-  "status": "7-AGENT DESK • 2 LONGS LIVE (PUMP, ZEC) • $494,452 (-1.11%) • 4 ARMED • PAPER ONLY",
+  "last_updated": "2026-12-28T02:16:20Z",
+  "last_updated_ct": "2026-12-27 20:16 CT",
+  "status": "7-AGENT DESK • 2 LONGS LIVE (PUMP, ZEC) • $496,530 (-0.69%) • 4 ARMED • PAPER ONLY",
   "alerts": [
-    "CLUSTER BREACH: correlated long risk $50k (10.11%) vs 8% cap — new correlated longs VETOED until under 8%",
-    "Risk Officer 15-min enforcement routine active",
+    "Correlated long risk now $25k (5.03%) under the 8% cap: PUMP stop at breakeven, only ZEC carries stop risk. Cluster veto lifted.",
+    "Equity gave back $37,543 from the 12:02 CT high of $534,073 as PUMP and ZEC faded.",
     "Paper only — no real orders"
   ],
-  "alerts_note": "Carried forward from the 2026-12-26 12:50 UTC status commit f452cd4e. The 8% cluster cap is that Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt)."
+  "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
 }
