@@ -45,20 +45,20 @@
     }
   ],
   "agents": {
-    "chief": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER",
+    "chief": "PUMP RE-ENTRY REJECTED BY VALIDATOR; DESK FLAT PUMP",
     "market_scout": "PRIORITY ALERT PUMP (0.003436, 2.16x VOL); 4/43 GREEN, F&G 13",
     "marketscout": "PRIORITY ALERT PUMP (0.003436, 2.16x VOL); 4/43 GREEN, F&G 13",
-    "strategy_researcher": "DRAFTING PUMP LONG RE-ENTRY RULES; 3 ARMED (BTC, HYPE, WLD)",
-    "strategyresearcher": "DRAFTING PUMP LONG RE-ENTRY RULES; 3 ARMED (BTC, HYPE, WLD)",
-    "validator": "STANDBY FOR PUMP RE-ENTRY PROPOSAL",
+    "strategy_researcher": "3 ARMED (BTC, HYPE, WLD); PUMP RE-ENTRY NOT RECOMMENDED",
+    "strategyresearcher": "3 ARMED (BTC, HYPE, WLD); PUMP RE-ENTRY NOT RECOMMENDED",
+    "validator": "REJECTED PUMP AD-HOC LONG (BTC BELOW 50SMA, F&G 13)",
     "portfolio_manager": "1 LONG LIVE (ZEC 5%), 0.81x",
     "portfoliomanager": "1 LONG LIVE (ZEC 5%), 0.81x",
     "risk_officer": "ZEC STOP 758 INTACT, NO CLUSTER VETO, NO HALT",
     "riskofficer": "ZEC STOP 758 INTACT, NO CLUSTER VETO, NO HALT",
     "execution_trader": "16:00Z FUNDING CHARGED; NO NEW FILLS",
     "executiontrader": "16:00Z FUNDING CHARGED; NO NEW FILLS",
-    "chief_of_staff": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER",
-    "chiefofstaff": "ROUTED PUMP CANDIDATE TO STRATEGY RESEARCHER"
+    "chief_of_staff": "PUMP RE-ENTRY REJECTED BY VALIDATOR; DESK FLAT PUMP",
+    "chiefofstaff": "PUMP RE-ENTRY REJECTED BY VALIDATOR; DESK FLAT PUMP"
   },
   "top_movers": [
     {
@@ -156,12 +156,12 @@
     "source": "OKX public swap tickers and 1Dutc candles",
     "as_of_utc": "2026-12-28T21:02:10Z"
   },
-  "last_updated": "2026-12-28T21:02:10Z",
-  "last_updated_ct": "2026-12-28 15:02 CT",
-  "status": "7-AGENT DESK \u2022 1 LONG LIVE (ZEC) \u2022 $501,087 (+0.22%) \u2022 3 ARMED + PUMP REVIEW \u2022 PAPER ONLY",
+  "last_updated": "2026-12-28T21:03:45Z",
+  "last_updated_ct": "2026-12-28 15:05 CT",
+  "status": "7-AGENT DESK \u2022 1 LONG LIVE (ZEC) \u2022 $501,087 (+0.22%) \u2022 3 ARMED \u2022 PUMP REJECTED \u2022 PAPER ONLY",
   "alerts": [
-    "Market Scout flagged PUMP (0.003417, 30d high 0.003503); routed to Strategy Researcher before 6:00 PM CT UTC close.",
-    "ZEC flipped green at 813.55 vs 808.35 entry (stop 758).",
+    "Validator rejected PUMP ad-hoc long (BTC ~12% below 50SMA, F&G 13, no discretionary exception); desk stays flat PUMP.",
+    "ZEC long live at 813.55 vs 808.35 entry (stop 758).",
     "Paper only \u2014 no real orders"
   ],
   "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
