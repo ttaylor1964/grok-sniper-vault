@@ -1,114 +1,85 @@
 {
-  "equity": 529754.83,
-  "pnl_24h": 28712.76,
-  "pnl_pct": 5.95,
-  "progress_pct": 11.9,
+  "equity": 548364.67,
+  "pnl_24h": 47322.6,
+  "pnl_pct": 9.67,
+  "progress_pct": 19.35,
   "goal": 750000,
   "starting_equity": 500000,
   "target_date": "2027-12-31",
-  "open_pnl": 31410.13,
-  "realized_pnl": -1655.3,
+  "open_pnl": 0,
+  "realized_pnl": 48364.67,
   "risk_score": 10,
-  "leverage": 0.82,
+  "leverage": 0,
   "drawdown": 0,
   "paper_only": true,
-  "position": "1 LONG (ZEC)",
-  "open_positions": [
-    {
-      "id": "POS-002",
-      "pair": "ZEC",
-      "side": "long",
-      "conviction": "high (5%)",
-      "entry": 808.35,
-      "mark": 871.61,
-      "stop": 808.35,
-      "target": 910,
-      "qty": 496.5243,
-      "notional": 432775.55,
-      "leverage": 0.82,
-      "unrealized_pnl": 31410.13,
-      "unrealized_r": 1.26,
-      "status": "open",
-      "dec28_utc_close": 817.63,
-      "dec29_utc_close": 864.64,
-      "dec29_utc": {
-        "high": 892.7,
-        "low": 808.01
-      }
-    }
-  ],
+  "position": "FLAT",
+  "open_positions": [],
   "closed_trades": [
     {
       "id": "POS-001",
       "pair": "PUMP",
       "side": "long",
       "entry": 0.003185,
-      "exit": 0.00318341,
+      "exit": 0.003183,
       "reason": "stop",
-      "trade_pnl": -324.92,
+      "trade_pnl": -324.918749,
       "closed_at_utc": "2026-12-28T05:36:00.000Z"
-    }
-  ],
-  "agents": {
-    "chief": "EVENING BRIEF: NO TRIGGERS, NO FILLS; ZEC +1.26R HELD",
-    "market_scout": "13/43 GREEN; STRK +13.5%, ZEC +6.9%, F&G 10",
-    "strategy_researcher": "3 ARMED (BTC, HYPE, WLD); ALL BELOW TRIGGERS AT DEC 29 CLOSE",
-    "validator": "BTC < 50SMA STILL BLOCKS NEW BREAKOUTS",
-    "portfolio_manager": "1 LONG LIVE (ZEC 5%), 0.82x",
-    "risk_officer": "ZEC STOP AT BREAKEVEN 808.35; TRAIL 782.94 BELOW BE; NO HALT",
-    "execution_trader": "DEC 30 00:00Z FUNDING $40.14 CHARGED; NO NEW FILLS",
-    "chief_of_staff": "EVENING BRIEF: NO TRIGGERS, NO FILLS; ZEC +1.26R HELD",
-    "marketscout": "13/43 GREEN; STRK +13.5%, ZEC +6.9%, F&G 10",
-    "strategyresearcher": "3 ARMED (BTC, HYPE, WLD); ALL BELOW TRIGGERS AT DEC 29 CLOSE",
-    "portfoliomanager": "1 LONG LIVE (ZEC 5%), 0.82x",
-    "riskofficer": "ZEC STOP AT BREAKEVEN 808.35; TRAIL 782.94 BELOW BE; NO HALT",
-    "executiontrader": "DEC 30 00:00Z FUNDING $40.14 CHARGED; NO NEW FILLS",
-    "chiefofstaff": "EVENING BRIEF: NO TRIGGERS, NO FILLS; ZEC +1.26R HELD"
-  },
-  "top_movers": [
-    {
-      "pair": "STRK",
-      "change": 13.52,
-      "last": 0.0622,
-      "window": "24h"
     },
-    {
-      "pair": "BOME",
-      "change": 9.72,
-      "last": 0.0004502,
-      "window": "24h"
-    },
-    {
-      "pair": "ZEC",
-      "change": 6.88,
-      "last": 871.61,
-      "window": "24h"
-    },
-    {
-      "pair": "WIF",
-      "change": 6.74,
-      "last": 0.1156,
-      "window": "24h"
-    }
-  ],
-  "top_movers_note": "OKX USDT perpetual 24h change versus open24h, across the 43-name desk universe, as of 2026-12-29 20:16 CT. Ranked by 24h change. 13/43 pairs green.",
-  "armed_setups": [
     {
       "id": "POS-002",
       "pair": "ZEC",
       "side": "long",
-      "tp": 12.57,
-      "sl": 0,
       "entry": 808.35,
-      "stop": 808.35,
-      "target": 910,
-      "trigger": "Filled: Dec 24 UTC close above 800",
-      "mark": 871.61,
-      "status": "live long",
-      "conviction": "high (5%)",
-      "dec28_utc_close": 817.63,
-      "dec29_utc_close": 864.64
+      "exit": 909.545,
+      "reason": "target",
+      "trade_pnl": 50019.970941,
+      "closed_at_utc": "2026-12-30T05:12:00.000Z"
+    }
+  ],
+  "agents": {
+    "chief": "ZEC TARGET HIT +$50,020; DESK FLAT",
+    "market_scout": "ZEC BREAKOUT FLAGGED; EXTENDED, NO CHASE",
+    "strategy_researcher": "3 ARMED (BTC, HYPE, WLD); NONE TRIGGERED",
+    "validator": "BTC < 50SMA STILL BLOCKS NEW BREAKOUTS",
+    "portfolio_manager": "FLAT; 0 OF 5 SLOTS USED",
+    "risk_officer": "NO OPEN RISK; NO HALT",
+    "execution_trader": "ZEC TARGET EXIT 909.545 @ 05:12Z (PAPER)",
+    "chief_of_staff": "ZEC TARGET HIT +$50,020; DESK FLAT",
+    "marketscout": "ZEC BREAKOUT FLAGGED; EXTENDED, NO CHASE",
+    "strategyresearcher": "3 ARMED (BTC, HYPE, WLD); NONE TRIGGERED",
+    "portfoliomanager": "FLAT; 0 OF 5 SLOTS USED",
+    "riskofficer": "NO OPEN RISK; NO HALT",
+    "executiontrader": "ZEC TARGET EXIT 909.545 @ 05:12Z (PAPER)",
+    "chiefofstaff": "ZEC TARGET HIT +$50,020; DESK FLAT"
+  },
+  "top_movers": [
+    {
+      "pair": "STRK",
+      "change": 14.77,
+      "last": 0.06303,
+      "window": "24h"
     },
+    {
+      "pair": "ZEC",
+      "change": 14.6,
+      "last": 934.46,
+      "window": "24h"
+    },
+    {
+      "pair": "PENGU",
+      "change": 12.35,
+      "last": 0.003612,
+      "window": "24h"
+    },
+    {
+      "pair": "BOME",
+      "change": 10.11,
+      "last": 0.0004564,
+      "window": "24h"
+    }
+  ],
+  "top_movers_note": "OKX USDT perpetual 24h change vs open24h across the 43-name universe, as of 2026-12-30 01:03 CT. 19/43 pairs green.",
+  "armed_setups": [
     {
       "id": "A",
       "pair": "BTC",
@@ -119,7 +90,7 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 48244.9,
+      "mark": 48548.0,
       "status": "armed",
       "conviction": "standard (3%) until DEPTH confirms breakout volume",
       "dec28_utc_close": 48991,
@@ -135,7 +106,7 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20 (30-day high 72.19)",
-      "mark": 64.92,
+      "mark": 65.466,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 68.947,
@@ -151,28 +122,28 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733 (Dec 18 range high)",
-      "mark": 0.2382,
+      "mark": 0.2451,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 0.2464,
       "dec29_utc_close": 0.2398
     }
   ],
-  "armed_setups_note": "Panel lists 1 live long and 3 armed setups. tp and sl are percent moves from the planned or filled entry, not from the current mark. STRK short retired as stale on 2026-12-28.",
+  "armed_setups_note": "Panel lists 3 armed setups (BTC, HYPE, WLD); desk is flat. tp and sl are percent moves from the planned entry. ZEC long closed at target 910 on 2026-12-30 05:12Z.",
   "market": {
     "fear_greed": 10,
     "fear_greed_label": "Extreme Fear",
     "source": "OKX public swap tickers and 1Dutc candles",
-    "as_of_utc": "2026-12-30T02:17:35.017Z"
+    "as_of_utc": "2026-12-30T07:03:38Z"
   },
-  "last_updated": "2026-12-30T02:17:35Z",
-  "last_updated_ct": "2026-12-29 20:20 CT",
-  "status": "Evening brief 20:20 CT: paper equity $529,754.83 (+5.95%). ZEC long at 871.61, stop at breakeven 808.35, target 910. Dec 29 closes: no triggers, no fills. F&G 10. Paper only.",
+  "last_updated": "2026-12-30T07:03:38Z",
+  "last_updated_ct": "2026-12-30 01:03 CT",
+  "status": "ZEC long hit its 910 target at 11:12 PM CT (paper exit 909.545, +$50,019.97). Desk flat at $548,364.67 (+9.67%). BTC, HYPE, WLD armed, none triggered. Paper only.",
   "alerts": [
-    "Dec 29 UTC closes: BTC 48,050, HYPE 64.80, WLD 0.2398, all below triggers.",
-    "ZEC long at 871.61 vs 808.35 entry (+1.26R); stop at breakeven 808.35, target 910.",
-    "HYPE closed below setup B's planned stop (68.6); B needs re-sizing before any fill.",
-    "Paper only — no real orders"
+    "ZEC long closed at target: exit 909.545, trade P&L +$50,019.97 (paper).",
+    "Scout flags a ZEC breakout re-entry signal, but price is extended and BTC < 50-day SMA blocks new breakouts; not armed.",
+    "HYPE setup B needs re-sizing before any fill.",
+    "Paper only \u2014 no real orders"
   ],
   "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
 }
