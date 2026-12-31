@@ -37,20 +37,20 @@
     }
   ],
   "agents": {
-    "chief": "MORNING BRIEF: FLAT, NO FILLS",
-    "market_scout": "39/43 GREEN; STRK +26%, ZEC +17%",
-    "strategy_researcher": "3 ARMED (BTC, HYPE, WLD); NONE TRIGGERED",
-    "validator": "BTC < 50SMA STILL BLOCKS NEW BREAKOUTS",
+    "chief": "DEC 30 CLOSE: NO TRIGGERS; STRK BREAKOUT HELD",
+    "market_scout": "STRK CLOSED 0.07359 > 0.06849 ON ~2.6X VOL",
+    "strategy_researcher": "3 ARMED; BTC MISSED 50K CLOSE BY 25",
+    "validator": "BTC 49,975 < 50SMA 54,522 BLOCKS STRK",
     "portfolio_manager": "FLAT; 0 OF 5 SLOTS USED",
     "risk_officer": "NO OPEN RISK; NO HALT",
     "execution_trader": "NO FILLS; AWAITING UTC CLOSE",
-    "chief_of_staff": "MORNING BRIEF: FLAT, NO FILLS",
-    "marketscout": "39/43 GREEN; STRK +26%, ZEC +17%",
-    "strategyresearcher": "3 ARMED (BTC, HYPE, WLD); NONE TRIGGERED",
+    "chief_of_staff": "DEC 30 CLOSE: NO TRIGGERS; STRK BREAKOUT HELD",
+    "marketscout": "STRK CLOSED 0.07359 > 0.06849 ON ~2.6X VOL",
+    "strategyresearcher": "3 ARMED; BTC MISSED 50K CLOSE BY 25",
     "portfoliomanager": "FLAT; 0 OF 5 SLOTS USED",
     "riskofficer": "NO OPEN RISK; NO HALT",
     "executiontrader": "NO FILLS; AWAITING UTC CLOSE",
-    "chiefofstaff": "MORNING BRIEF: FLAT, NO FILLS"
+    "chiefofstaff": "DEC 30 CLOSE: NO TRIGGERS; STRK BREAKOUT HELD"
   },
   "top_movers": [
     {
@@ -90,11 +90,12 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 49065.6,
+      "mark": 49975.4,
       "status": "armed",
       "conviction": "standard (3%) until DEPTH confirms breakout volume",
       "dec28_utc_close": 48991,
-      "dec29_utc_close": 48050.1
+      "dec29_utc_close": 48050.1,
+      "dec30_utc_close": 49975.4
     },
     {
       "id": "B",
@@ -106,11 +107,12 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20 (30-day high 72.19)",
-      "mark": 65.975,
+      "mark": 66.188,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 68.947,
-      "dec29_utc_close": 64.803
+      "dec29_utc_close": 64.803,
+      "dec30_utc_close": 66.188
     },
     {
       "id": "F",
@@ -122,11 +124,12 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733 (Dec 18 range high)",
-      "mark": 0.2556,
+      "mark": 0.2591,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 0.2464,
-      "dec29_utc_close": 0.2398
+      "dec29_utc_close": 0.2398,
+      "dec30_utc_close": 0.2591
     }
   ],
   "armed_setups_note": "Panel lists 3 armed setups (BTC, HYPE, WLD); desk is flat. tp and sl are percent moves from the planned entry. ZEC long closed at target 910 on 2026-12-30 05:12Z.",
@@ -136,14 +139,14 @@
     "source": "OKX public swap tickers and 1Dutc candles",
     "as_of_utc": "2026-12-30T14:22:39Z"
   },
-  "last_updated": "2026-12-30T14:22:39Z",
-  "last_updated_ct": "2026-12-30 08:22 CT",
-  "status": "Morning brief: desk flat at $548,364.67 (+9.67%), 19.35% of the way to $750K. BTC, HYPE, WLD armed, none triggered. ZEC +17% near 985 resistance but BTC < 50-day SMA blocks new breakouts. Paper only.",
+  "last_updated": "2026-12-31T00:01:59Z",
+  "last_updated_ct": "2026-12-30 18:01 CT",
+  "status": "Dec 30 UTC close: no triggers (BTC 49,975 vs 50,000). STRK broke out at 0.07359 but is not armed while BTC is below its 50-day SMA. Desk flat at $548,364.67. Paper only.",
   "alerts": [
-    "Desk flat after ZEC target exit (+$50,019.97 paper).",
-    "ZEC 968.76 pressing 985 resistance; re-entry only on a UTC close above 985 once the BTC regime filter clears or Validator grants an exception.",
+    "BTC closed 49,975.4, just under setup A's 50,000 trigger.",
+    "STRK breakout close 0.07359 (> 0.06849) not armed: BTC < 50-day SMA regime filter.",
     "HYPE setup B needs re-sizing before any fill.",
-    "Paper only — no real orders"
+    "Paper only \u2014 no real orders"
   ],
   "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
 }
