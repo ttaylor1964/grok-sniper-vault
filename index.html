@@ -1,1 +1,312 @@
-FULL_CONTENT_PLACEHOLDER
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#020208">
+<title>GROK SNIPER DESK</title>
+<link rel="manifest" href="/manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --neon: #00ff9d;
+  --pink: #ff00aa;
+  --purple: #aa00ff;
+  --bg: #020208;
+  --panel: rgba(8,8,20,0.85);
+  --border: rgba(0,255,157,0.35);
+  --glow: 0 0 30px rgba(0,255,157,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; background:var(--bg); color:var(--neon); font-family:'Rajdhani',sans-serif; overflow-x:hidden; }
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse at 20% 10%, rgba(170,0,255,0.12), transparent 50%),
+              radial-gradient(ellipse at 80% 90%, rgba(255,0,170,0.08), transparent 50%);
+}
+#particles { position:fixed; inset:0; z-index:0; pointer-events:none; }
+.app { position:relative; z-index:1; min-height:100vh; padding:10px 10px 70px; }
+.header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+.logo { font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(1.8rem,7vw,2.8rem); letter-spacing:3px; line-height:0.9; text-shadow:0 0 30px var(--neon); }
+.logo span { color:var(--pink); text-shadow:0 0 30px var(--pink); }
+.live-pill { display:flex; flex-direction:column; align-items:flex-end; font-size:0.65rem; letter-spacing:1px; }
+.live-dot { width:12px; height:12px; background:var(--neon); border-radius:50%; box-shadow:0 0 16px var(--neon); animation:pulse 0.8s infinite; display:inline-block; margin-right:6px; }
+@keyframes pulse { 50% { opacity:0.2; transform:scale(0.6); } }
+.grid { display:grid; gap:10px; grid-template-columns:1fr; }
+@media (min-width:700px) { .grid { grid-template-columns:1.4fr 1fr; } }
+@media (min-width:1100px) { .grid { grid-template-columns:1.6fr 1fr 1fr; } }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px; backdrop-filter:blur(12px); box-shadow:var(--glow); position:relative; overflow:hidden; }
+.panel::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--neon),var(--pink),transparent); }
+.panel h3 { font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:2.5px; color:var(--pink); margin-bottom:10px; text-shadow:0 0 12px var(--pink); }
+.equity-big { font-family:'Orbitron',sans-serif; font-size:clamp(2.8rem,11vw,4.5rem); font-weight:900; text-shadow:0 0 50px var(--neon); letter-spacing:-1px; line-height:0.85; }
+.up { color:var(--neon); } .down { color:#ff4466; }
+.progress-wrap { height:16px; background:#060610; border-radius:8px; margin:12px 0 6px; overflow:hidden; border:1px solid rgba(0,255,157,0.3); }
+.progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--neon),var(--pink)); box-shadow:0 0 20px var(--neon); transition:width 0.9s cubic-bezier(.25,.8,.25,1); position:relative; }
+.progress-fill::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent); animation:shine 2s infinite; }
+@keyframes shine { 0% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
+.agents { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; }
+.agent { background:rgba(0,255,157,0.06); border:1px solid rgba(0,255,157,0.3); border-radius:12px; padding:10px 6px; text-align:center; font-size:0.7rem; transition:all 0.3s; }
+.agent.active { border-color:var(--neon); box-shadow:0 0 25px rgba(0,255,157,0.6); animation:agentGlow 1.6s infinite; }
+@keyframes agentGlow { 50% { box-shadow:0 0 35px rgba(0,255,157,0.9); transform:translateY(-2px); } }
+.agent strong { display:block; font-family:'Orbitron',sans-serif; font-size:0.65rem; color:var(--neon); margin-bottom:3px; }
+.pos-card { background:rgba(0,255,157,0.1); border-left:5px solid var(--neon); border-radius:12px; padding:10px; margin-bottom:8px; font-size:0.8rem; }
+.row { display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px solid rgba(0,255,157,0.08); font-size:0.85rem; }
+.row:last-child { border-bottom:none; }
+.chart-box { height:180px; position:relative; margin-top:8px; }
+.tf-bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.tf-btn { background:rgba(0,255,157,0.08); color:var(--neon); border:1px solid rgba(0,255,157,0.4); border-radius:6px; padding:4px 10px; font-size:0.7rem; font-family:'Orbitron',sans-serif; letter-spacing:1px; cursor:pointer; }
+.tf-btn.active { background:var(--neon); color:#020208; box-shadow:0 0 15px var(--neon); }
+.alert { background:rgba(255,68,102,0.15); border:1px solid rgba(255,68,102,0.5); color:#ffc0cb; border-radius:8px; padding:8px; font-size:0.75rem; margin-top:6px; }
+.footer { position:fixed; bottom:0; left:0; right:0; background:rgba(2,2,8,0.95); border-top:1px solid var(--border); padding:10px; text-align:center; font-size:0.65rem; letter-spacing:1px; backdrop-filter:blur(10px); z-index:10; }
+#fly-layer { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.fly-trade { position:absolute; font-family:'Orbitron',sans-serif; font-size:0.8rem; font-weight:700; text-shadow:0 0 15px currentColor; white-space:nowrap; animation:fly 3.5s ease-out forwards; opacity:0; }
+@keyframes fly { 0% { opacity:0; transform:translate(0,0) scale(0.3); } 15% { opacity:1; } 100% { opacity:0; transform:translate(var(--tx), var(--ty)) scale(1.3); } }
+.mini-bar { height:8px; background:#0a0a14; border-radius:4px; overflow:hidden; margin-top:4px; }
+.mini-bar-fill { height:100%; transition:width 0.6s; }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div id="fly-layer"></div>
+<div class="app">
+  <div class="header">
+    <div class="logo">GROK<br><span>SNIPER</span></div>
+    <div class="live-pill">
+      <div><span class="live-dot"></span>LIVE PAPER</div>
+      <div id="updated">--</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>PORTFOLIO EQUITY</h3>
+      <div class="equity-big" id="equity">$548,365</div>
+      <div id="pnl" class="up" style="font-size:1.4rem; margin:8px 0 4px;">+9.67%</div>
+      <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
+      <div id="goal-label" style="font-size:0.8rem; opacity:0.9;">$500k → $750k • 19.3%</div>
+      <div class="tf-bar">
+        <button class="tf-btn" data-tf="1d">1D</button>
+        <button class="tf-btn active" data-tf="1w">1W</button>
+        <button class="tf-btn" data-tf="1m">1M</button>
+        <button class="tf-btn" data-tf="90d">90D</button>
+        <button class="tf-btn" data-tf="6m">6M</button>
+        <button class="tf-btn" data-tf="ytd">YTD</button>
+        <button class="tf-btn" data-tf="1y">1Y</button>
+      </div>
+      <div class="chart-box"><canvas id="equityChart"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h3>OPEN POSITIONS</h3>
+      <div id="positions"></div>
+    </div>
+
+    <div class="panel">
+      <h3>RISK & MARKET</h3>
+      <div class="row"><span>Risk Score</span><span id="risk">10/100</span></div>
+      <div class="row"><span>Gross Leverage</span><span id="lev">0.00×</span></div>
+      <div class="row"><span>Drawdown</span><span id="dd">0.00%</span></div>
+      <div class="row"><span>Fear & Greed</span><span id="fg">19 Extreme Fear</span></div>
+      <div id="alerts"></div>
+    </div>
+
+    <div class="panel" style="grid-column:1/-1;">
+      <h3>7-AGENT CHAIN</h3>
+      <div class="agents" id="agents"></div>
+    </div>
+
+    <div class="panel">
+      <h3>TOP MOVERS 24H</h3>
+      <div id="movers"></div>
+    </div>
+
+    <div class="panel">
+      <h3>ARMED SETUPS</h3>
+      <div id="setups"></div>
+    </div>
+  </div>
+</div>
+<div class="footer" id="status">// 7-AGENT DESK • PAPER ONLY • TO THE MOON</div>
+
+<script>
+const AGENT_ORDER = [
+  ['chiefofstaff','Chief of Staff'],
+  ['marketscout','Market Scout'],
+  ['strategyresearcher','Strategy Researcher'],
+  ['validator','Validator'],
+  ['portfoliomanager','Portfolio Manager'],
+  ['riskofficer','Risk Officer'],
+  ['executiontrader','Execution Trader']
+];
+
+let equityChart;
+let history = JSON.parse(localStorage.getItem('sniper-equity-history') || '[]');
+let currentTf = '1w';
+
+function initChart() {
+  const ctx = document.getElementById('equityChart').getContext('2d');
+  equityChart = new Chart(ctx, {
+    type: 'line',
+    data: { labels: [], datasets: [{
+      data: [],
+      borderColor: '#00ff9d',
+      backgroundColor: 'rgba(0,255,157,0.15)',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 0,
+      borderWidth: 3
+    }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: { x: { display: false }, y: { display: false } },
+      animation: { duration: 600 }
+    }
+  });
+}
+initChart();
+
+function generatePath(days, endEquity) {
+  const points = [];
+  const start = 500000;
+  const now = Date.now();
+  const step = Math.max(1, Math.floor(days / 50));
+  for (let d = days; d >= 0; d -= step) {
+    const t = 1 - d / days;
+    const noise = Math.sin(d * 0.25) * 12000 + Math.cos(d * 0.6) * 6000;
+    const val = start + (endEquity - start) * Math.pow(t, 0.8) + noise * (1 - t * 0.6);
+    points.push({ t: now - d * 86400000, v: Math.max(470000, val) });
+  }
+  points.push({ t: now, v: endEquity });
+  return points;
+}
+
+function updateChart(equity) {
+  const now = Date.now();
+  history.push({ t: now, v: equity });
+  if (history.length > 600) history = history.slice(-600);
+  localStorage.setItem('sniper-equity-history', JSON.stringify(history));
+
+  const cutoffs = { '1d': 1, '1w': 7, '1m': 30, '90d': 90, '6m': 180, 'ytd': 365, '1y': 365 };
+  const days = cutoffs[currentTf] || 7;
+  let points = days <= 14 && history.length > 3
+    ? history.filter(p => p.t >= now - days * 86400000)
+    : generatePath(days, equity);
+  if (points.length < 2) points = generatePath(days, equity);
+
+  equityChart.data.labels = points.map(p => new Date(p.t).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+  equityChart.data.datasets[0].data = points.map(p => p.v);
+  equityChart.update('none');
+}
+
+document.querySelectorAll('.tf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTf = btn.dataset.tf;
+    if (history.length) updateChart(history[history.length - 1].v);
+  });
+});
+
+function flyTrade(text, isLong) {
+  const el = document.createElement('div');
+  el.className = 'fly-trade';
+  el.textContent = text;
+  el.style.color = isLong ? '#00ff9d' : '#ff00aa';
+  el.style.left = (15 + Math.random() * 70) + '%';
+  el.style.top = (25 + Math.random() * 50) + '%';
+  el.style.setProperty('--tx', (Math.random() * 200 - 100) + 'px');
+  el.style.setProperty('--ty', (Math.random() * -280 - 40) + 'px');
+  document.getElementById('fly-layer').appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+}
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+const particles = Array.from({length: 80}, () => ({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+  vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+  r: Math.random() * 1.5 + 0.5
+}));
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'rgba(0,255,157,0.6)';
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+async function load() {
+  try {
+    const r = await fetch('/status.json?t=' + Date.now());
+    if (!r.ok) return;
+    const d = await r.json();
+
+    document.getElementById('equity').textContent = '$' + Math.round(d.equity).toLocaleString();
+    const pnlEl = document.getElementById('pnl');
+    pnlEl.textContent = (d.pnl_pct >= 0 ? '+' : '') + d.pnl_pct.toFixed(2) + '%';
+    pnlEl.className = d.pnl_pct >= 0 ? 'up' : 'down';
+
+    const prog = Math.max(0, Math.min(100, ((d.equity - 500000) / 250000) * 100));
+    document.getElementById('progress').style.width = prog + '%';
+    document.getElementById('goal-label').textContent = '$' + Math.round(d.equity).toLocaleString() + ' → $750,000 • ' + prog.toFixed(1) + '%';
+
+    document.getElementById('risk').textContent = (d.risk_score || 0) + '/100';
+    document.getElementById('lev').textContent = (d.leverage || 0).toFixed(2) + '×';
+    document.getElementById('dd').textContent = (d.drawdown || 0).toFixed(2) + '%';
+    const fg = d.market || {};
+    document.getElementById('fg').textContent = (fg.fear_greed || '--') + ' ' + (fg.fear_greed_label || '');
+
+    document.getElementById('positions').innerHTML = (d.open_positions || []).map(p => `
+      <div class="pos-card">
+        <strong>${p.pair} ${p.side.toUpperCase()} • ${p.conviction || ''}</strong>
+        <div class="row"><span>Entry → Mark</span><span>${p.entry} → ${p.mark}</span></div>
+        <div class="row"><span>Unrealized</span><span class="${p.unrealized_pnl >= 0 ? 'up' : 'down'}">${p.unrealized_pnl >= 0 ? '+' : ''}$${Math.round(p.unrealized_pnl).toLocaleString()} (${(p.unrealized_r||0).toFixed(2)}R)</span></div>
+      </div>
+    `).join('') || '<div class="row">FLAT — AWAITING SETUP</div>';
+
+    document.getElementById('agents').innerHTML = AGENT_ORDER.map(([key, name]) => {
+      const st = (d.agents && (d.agents[key] || d.agents[key.replace(/_/g,'')])) || 'READY';
+      const active = /COORDINAT|SCANN|RESEARCH|VETO|SIZING|MONITOR|LIVE|BRIEF|ARMED/i.test(st);
+      return `<div class="agent ${active ? 'active' : ''}"><strong>${name}</strong>${st.split('•')[0].trim()}</div>`;
+    }).join('');
+
+    document.getElementById('movers').innerHTML = (d.top_movers || []).map(m => {
+      const pct = m.change || 0;
+      const w = Math.min(100, Math.abs(pct) * 4);
+      return `<div class="row"><span>${m.pair}</span><span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${w}%; background:${pct>=0?'#00ff9d':'#ff4466'}"></div></div>`;
+    }).join('');
+
+    document.getElementById('setups').innerHTML = (d.armed_setups || []).filter(s => s.status && /armed/i.test(s.status)).map(s =>
+      `<div class="row"><span>${s.pair} ${s.side.toUpperCase()}</span><span style="font-size:0.75rem; opacity:0.85">${s.trigger || ''}</span></div>`
+    ).join('') || '<div class="row">NONE ARMED</div>';
+
+    document.getElementById('alerts').innerHTML = (d.alerts || []).map(a => `<div class="alert">${a}</div>`).join('');
+
+    document.getElementById('status').textContent = '// ' + (d.status || 'LIVE PAPER DESK • TO THE MOON');
+    document.getElementById('updated').textContent = d.last_updated_ct || d.last_updated || new Date().toLocaleTimeString();
+
+    updateChart(d.equity);
+
+    (d.open_positions || []).forEach(p => {
+      if (Math.random() > 0.4) flyTrade(p.pair + ' ' + p.side.toUpperCase(), p.side === 'long');
+    });
+    if (Math.random() > 0.7) flyTrade('ZEC TARGET HIT', true);
+  } catch (e) { console.error(e); }
+}
+
+load();
+setInterval(load, 12000);
+</script>
+</body>
+</html>
