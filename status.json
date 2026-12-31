@@ -1,6 +1,6 @@
 {
   "equity": 548364.67,
-  "pnl_24h": 18609.84,
+  "pnl_24h": 0,
   "pnl_pct": 9.67,
   "progress_pct": 19.35,
   "goal": 750000,
@@ -37,48 +37,48 @@
     }
   ],
   "agents": {
-    "chief": "EVENING BRIEF: FLAT, WATCHING BTC 50K CLOSE",
-    "market_scout": "STRK +24.02%; 42/43 GREEN; F&G 19",
-    "strategy_researcher": "3 ARMED; BTC 50.9K ABOVE A TRIGGER INTRADAY",
+    "chief": "MORNING BRIEF: FLAT, BTC/HYPE NEAR TRIGGERS",
+    "market_scout": "STRK +14.58%; ZEC +9.67%; 33/43 GREEN; F&G 19",
+    "strategy_researcher": "3 ARMED; BTC 50.8K, HYPE 70.9 VS 72.20",
     "validator": "BTC < 50SMA 54,521; REGIME FILTER ON",
     "portfolio_manager": "FLAT; 0 OF 5 SLOTS USED",
     "risk_officer": "NO OPEN RISK; NO HALT",
     "execution_trader": "NO FILLS; AWAITING 00:00Z CLOSE",
-    "chief_of_staff": "EVENING BRIEF: FLAT, WATCHING BTC 50K CLOSE",
-    "marketscout": "STRK +24.02%; 42/43 GREEN; F&G 19",
-    "strategyresearcher": "3 ARMED; BTC 50.9K ABOVE A TRIGGER INTRADAY",
+    "chief_of_staff": "MORNING BRIEF: FLAT, BTC/HYPE NEAR TRIGGERS",
+    "marketscout": "STRK +14.58%; ZEC +9.67%; 33/43 GREEN; F&G 19",
+    "strategyresearcher": "3 ARMED; BTC 50.8K, HYPE 70.9 VS 72.20",
     "portfoliomanager": "FLAT; 0 OF 5 SLOTS USED",
     "riskofficer": "NO OPEN RISK; NO HALT",
     "executiontrader": "NO FILLS; AWAITING 00:00Z CLOSE",
-    "chiefofstaff": "EVENING BRIEF: FLAT, WATCHING BTC 50K CLOSE"
+    "chiefofstaff": "MORNING BRIEF: FLAT, BTC/HYPE NEAR TRIGGERS"
   },
   "top_movers": [
     {
       "pair": "STRK",
-      "change": 24.02,
-      "last": 0.07751,
-      "window": "24h"
-    },
-    {
-      "pair": "PENGU",
-      "change": 15.23,
-      "last": 0.003814,
+      "change": 14.58,
+      "last": 0.08163,
       "window": "24h"
     },
     {
       "pair": "ZEC",
-      "change": 14.46,
-      "last": 995.42,
+      "change": 9.67,
+      "last": 1060.95,
       "window": "24h"
     },
     {
       "pair": "NEAR",
-      "change": 14.08,
-      "last": 2.625,
+      "change": 8,
+      "last": 2.646,
+      "window": "24h"
+    },
+    {
+      "pair": "HYPE",
+      "change": 7.51,
+      "last": 70.884,
       "window": "24h"
     }
   ],
-  "top_movers_note": "OKX USDT perps, 24h change as of 2026-12-31T02:17:23Z. 42/43 green.",
+  "top_movers_note": "OKX USDT perps, 24h change as of 2026-12-31T14:22:41Z. 33/43 green.",
   "armed_setups": [
     {
       "id": "A",
@@ -90,7 +90,7 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 50917.6,
+      "mark": 50847.4,
       "status": "armed",
       "conviction": "standard (3%) until DEPTH confirms breakout volume",
       "dec28_utc_close": 48991,
@@ -107,7 +107,7 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20 (30-day high 72.19)",
-      "mark": 68.368,
+      "mark": 70.882,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 68.947,
@@ -124,7 +124,7 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733 (Dec 18 range high)",
-      "mark": 0.26,
+      "mark": 0.2469,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 0.2464,
@@ -139,9 +139,9 @@
     "source": "OKX public swap tickers and 1Dutc candles",
     "as_of_utc": "2026-12-31T02:17:23Z"
   },
-  "last_updated": "2026-12-31T02:17:23Z",
+  "last_updated": "2026-12-31T14:22:41Z",
   "last_updated_ct": "2026-12-30 20:17 CT",
-  "status": "Evening brief: desk flat at $548,364.67. BTC 50,918 is above setup A's 50,000 trigger intraday; it fills only on a UTC daily close above 50,000 (6 PM CT Dec 31). Paper only.",
+  "status": "Morning brief Dec 31: desk flat at $548,364.67 (+9.67%). BTC 50,847 and HYPE 70.88 near triggers; UTC daily close at 6 PM CT decides setups A/B. Paper only.",
   "alerts": [
     "BTC 50,918 intraday above setup A's 50,000 trigger; needs Dec 31 UTC close above 50,000.",
     "ZEC 995 (high 1,017) above 985 re-flag level intraday; not armed (regime filter).",
