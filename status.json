@@ -37,14 +37,14 @@
     }
   ],
   "agents": {
-    "chief": "MORNING BRIEF: FLAT; HYPE ABOVE TRIGGER INTRADAY",
-    "market_scout": "13/43 GREEN 24H; FARTCOIN +16.9%; F&G 19",
-    "strategy_researcher": "3 ARMED; B DECIDED AT JAN 1 CLOSE",
-    "validator": "BTC < 50SMA ~53,553; REGIME FILTER ON",
+    "chief": "EVENING BRIEF: FLAT; NO TRIGGERS AT JAN 1 CLOSE",
+    "market_scout": "2/43 GREEN 24H; FARTCOIN +10.6%; F&G 12",
+    "strategy_researcher": "3 ARMED; HYPE BREAKOUT FAILED AT CLOSE; BTC A UNDER REVIEW",
+    "validator": "BTC < 50SMA ~53,072; REGIME FILTER ON",
     "portfolio_manager": "FLAT; 0 OF 5 SLOTS USED",
     "risk_officer": "NO OPEN RISK; NO HALT",
-    "execution_trader": "NO FILLS; NEXT CHECK JAN 1 CLOSE 6PM CT",
-    "chief_of_staff": "MORNING BRIEF: FLAT; HYPE ABOVE TRIGGER INTRADAY",
+    "execution_trader": "NO FILLS; NEXT CHECK JAN 2 CLOSE 6PM CT",
+    "chief_of_staff": "EVENING BRIEF: FLAT; NO TRIGGERS AT JAN 1 CLOSE",
     "marketscout": "13/43 GREEN 24H; FARTCOIN +16.9%; F&G 19",
     "strategyresearcher": "3 ARMED; B DECIDED AT JAN 1 CLOSE",
     "portfoliomanager": "FLAT; 0 OF 5 SLOTS USED",
@@ -55,36 +55,36 @@
   "top_movers": [
     {
       "pair": "FARTCOIN",
-      "change": 16.89,
-      "last": 0.07349,
-      "window": "24h"
-    },
-    {
-      "pair": "PUMP",
-      "change": 4,
-      "last": 0.003844,
+      "change": 10.6,
+      "last": 0.06614,
       "window": "24h"
     },
     {
       "pair": "NEAR",
-      "change": 2.46,
-      "last": 2.711,
+      "change": 3.79,
+      "last": 2.574,
       "window": "24h"
     },
     {
-      "pair": "USELESS",
-      "change": -10.53,
-      "last": 0.10574,
+      "pair": "ZEC",
+      "change": -0.72,
+      "last": 980.44,
       "window": "24h"
     },
     {
-      "pair": "STRK",
-      "change": -6.33,
-      "last": 0.07625,
+      "pair": "PEPE",
+      "change": -7.75,
+      "last": 0.0000034371,
+      "window": "24h"
+    },
+    {
+      "pair": "GALA",
+      "change": -11.41,
+      "last": 0.000707,
       "window": "24h"
     }
   ],
-  "top_movers_note": "OKX USDT perps, 24h change as of 2027-01-01T14:27:13Z. 13/43 green.",
+  "top_movers_note": "OKX USDT perps, 24h change as of 2027-01-02T02:19:37Z. 2/43 green.",
   "armed_setups": [
     {
       "id": "A",
@@ -96,13 +96,14 @@
       "stop": 48400,
       "target": 54600,
       "trigger": "UTC daily close above 50,000",
-      "mark": 49297.6,
+      "mark": 47250,
       "status": "armed",
       "conviction": "standard (3%) until DEPTH confirms breakout volume",
       "dec28_utc_close": 48991,
       "dec29_utc_close": 48050.1,
       "dec30_utc_close": 49975.4,
-      "dec31_utc_close": 49353.5
+      "dec31_utc_close": 49353.5,
+      "jan1_utc_close": 47355
     },
     {
       "id": "B",
@@ -114,13 +115,14 @@
       "stop": 68.6,
       "target": 80,
       "trigger": "UTC daily close above 72.20 (30-day high 72.19)",
-      "mark": 72.334,
+      "mark": 69.345,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 68.947,
       "dec29_utc_close": 64.803,
       "dec30_utc_close": 66.188,
-      "dec31_utc_close": 69.985
+      "dec31_utc_close": 69.985,
+      "jan1_utc_close": 70.064
     },
     {
       "id": "F",
@@ -132,28 +134,29 @@
       "stop": 0.254,
       "target": 0.314,
       "trigger": "UTC daily close above 0.2733 (Dec 18 range high)",
-      "mark": 0.2352,
+      "mark": 0.2141,
       "status": "armed",
       "conviction": "standard (3%)",
       "dec28_utc_close": 0.2464,
       "dec29_utc_close": 0.2398,
       "dec30_utc_close": 0.2591,
-      "dec31_utc_close": 0.2251
+      "dec31_utc_close": 0.2251,
+      "jan1_utc_close": 0.2159
     }
   ],
   "armed_setups_note": "Panel lists 3 armed setups (BTC, HYPE, WLD); desk is flat. tp and sl are percent moves from the planned entry. ZEC long closed at target 910 on 2026-12-30 05:12Z.",
   "market": {
-    "fear_greed": 19,
+    "fear_greed": 12,
     "fear_greed_label": "Extreme Fear",
     "source": "OKX public swap tickers and 1Dutc candles",
-    "as_of_utc": "2027-01-01T14:27:13Z"
+    "as_of_utc": "2027-01-02T02:19:37Z"
   },
-  "last_updated": "2027-01-01T14:27:13Z",
-  "last_updated_ct": "2027-01-01 08:27 CT",
-  "status": "Morning brief Jan 1: Jan 1 UTC day still open, no new closes to evaluate. HYPE 72.334 above B trigger 72.20 intraday (needs UTC close); BTC 49297.6 < 50,000; WLD 0.2352 < 0.2733. No fills. Desk flat at $548,364.67 (+9.67%). Paper only.",
+  "last_updated": "2027-01-02T02:19:37Z",
+  "last_updated_ct": "2027-01-01 20:19 CT",
+  "status": "Evening brief Jan 1: Jan 1 UTC close checked. HYPE wicked to 73.841 but closed 70.064 < 72.20; BTC closed 47,355 < 50,000; WLD 0.2159 < 0.2733. No fills. Desk flat at $548,364.67 (+9.67%). Paper only.",
   "alerts": [
-    "HYPE trading 72.334 above setup B's 72.20 trigger; fills only if the Jan 1 UTC close (6 PM CT) holds above it.",
-    "BTC 49297.6, still below 50,000 trigger and 50-day SMA (~53,553); regime filter on.",
+    "HYPE breakout failed: wicked 73.841, closed 70.064 under B's 72.20 trigger.",
+    "BTC closed 47,355, below A's planned 48,400 stop and 50-day SMA (~53,072); regime filter on.",
     "Paper only — no real orders"
   ],
   "alerts_note": "The 8% cluster cap is a Risk Officer note, not a change to the ledger rules (3% / 5% per trade, 5 positions, 8x, -8% daily loss halt). Drawdown is measured from $500,000 inception."
